@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101211" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2716%27%20fill=%27%2314695A%27/%3E%3Ctext%20x=%2732%27%20y=%2743%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2728%27%20font-weight=%27700%27%20text-anchor=%27middle%27%20fill=%27%23fff%27%3EPK%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("snbt-tema");var d=(t==="light"||t==="dark")?t:((window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",d);}catch(e){}})();</script>
 <title>Belajar PK &amp; PM — SNBT</title>
 <style>
 :root{
   --bg:#F6F6F3; --surface:#FFFFFF; --surface2:#EFEFEA;
-  --ink:#191B19; --ink2:#40453F; --mut:#6C726C;
+  --ink:#191B19; --ink2:#40453F; --mut:#666C66;
   --line:#E6E6E0; --line2:#D3D4CC;
   --accent:#14695A; --accent-soft:#E2F0EC; --accent-ink:#0E4F43;
   --red:#B23A2C; --redbg:#FBECE9;
@@ -1060,7 +1064,8 @@ document.addEventListener('keydown',function(ev){
   if(el&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
   var k=ev.key;
   if(k==='Enter'||k===' '){
-    if(el&&el.closest&&el.closest('button')) return;
+    var btn=el&&el.closest?el.closest('button'):null;
+    if(btn&&!btn.classList.contains('opt')) return;
     ev.preventDefault(); lanjut(); return;
   }
   var idx=-1, c=k.toLowerCase();

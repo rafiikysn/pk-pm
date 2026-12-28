@@ -16,7 +16,7 @@ html = template.replace("/*__DATA__*/", data)
 if shutil.which("node"):
     if subprocess.run(["node", str(ROOT / "scripts/uji.js")]).returncode != 0:
         sys.exit("Build dibatalkan: ada soal yang bermasalah.")
-    script = html.split("<script>", 1)[1].rsplit("</script>", 1)[0]
+    script = html.rsplit("<script>", 1)[1].rsplit("</script>", 1)[0]
     with tempfile.TemporaryDirectory() as tmp:
         check = pathlib.Path(tmp) / "check.js"
         check.write_text(script, encoding="utf-8")
