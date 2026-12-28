@@ -12,6 +12,9 @@
 - **Spaced repetition:** prosedur dicek ulang dengan jarak 1 sampai 60 hari
 - **Log Salah:** soal yang keliru dijadwalkan untuk diulang
 - **Drill:** 10 sampai 50 soal per pelajaran atau bab
+- **Ilustrasi materi** SVG sederhana di pelajaran yang butuh visualisasi
+- **Mode terang & gelap** (ikuti sistem, bisa diganti dari tombol di sidebar)
+- **Jalan pakai keyboard:** `1`–`4` memilih jawaban, `Enter` lanjut
 - **Streak harian** dengan indikator api
 - ***Tanpa akun dan tanpa pelacakan:*** progres tersimpan di browser
 
@@ -61,7 +64,7 @@ Edit file di `src/`, bukan `index.html`.
 | Lokasi | Isi |
 | --- | --- |
 | `src/app.html` | Tampilan, routing, dan penjadwalan |
-| `src/data/` | Materi, generator soal, dan kartu prosedur |
+| `src/data/` | Materi, generator soal, kartu prosedur, dan ilustrasi (`13-ilustrasi.js`) |
 | `scripts/build.py` | Menggabungkan `src/` menjadi `index.html` |
 | `scripts/uji.js` | Uji otomatis soal |
 
