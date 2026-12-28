@@ -48,7 +48,7 @@ Gambar materi ada di `src/data/13-ilustrasi.js` sebagai `window.GAMBAR`, dipetak
 window.GAMBAR['pk-bil-1'] = {
   setelah: 0,                 // digambar sesudah langkah ke-0
   ket: 'Keterangan gambar',
-  svg: '<svg viewBox="0 0 340 170">…</svg>'
+  svg: '<svg viewBox="0 0 480 220">…</svg>'
 };
 ```
 
