@@ -55,6 +55,10 @@ Streak harian (`S.streak`) ditandai lewat `tandaiHari()` saat jawaban pertama di
 
 `scripts/uji-ui.mjs` menguji UI di browser nyata (opsional, tidak dipanggil build): guard tombol `1`–`4`, streak saat jawab, perpindahan fokus, `aria-live`, skip-link, rute dan semua pelajaran, tombol tema, overflow horizontal, serta geometri teks 15 ilustrasi di lebar 390 dan 320. Butuh Node 22+ dan Chrome/Chromium/Brave (`CHROME_BIN`).
 
+## Komponen soal bersama
+
+Mode Uji, Review, Cek prosedur, dan Drill memakai komponen yang sama: `jawabKartu()` untuk validasi pilihan, streak, kabar, dan perpindahan fokus; `kartuSoal()` untuk markup kartu soal, pilihan, feedback, dan tombol lanjut; `catatSalah()` untuk mencatat soal keliru ke Log Salah. Pelajaran tetap punya alur sendiri karena jawaban salah boleh dicoba lagi. Kalau merombak tampilan kartu soal, ubah `kartuSoal()` dulu.
+
 ## Ilustrasi
 
 Gambar materi ada di `src/data/13-ilustrasi.js` sebagai `window.GAMBAR`, dipetakan per id pelajaran:

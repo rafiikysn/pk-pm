@@ -618,11 +618,8 @@ function pick(k){
   if(L.first[i]===undefined) L.first[i]=ok;
   L.ans[i]={k:k,ok:ok};
   if(!ok){
-    var e=S.log[st.qid]||{};
-    e.qid=st.qid; e.q=m.q; e.pilihan=m.pilihan; e.benar=m.benar; e.bahas=m.bahas;
-    e.lessonId=L.les.id; e.judul=L.les.judul; e.modul=L.les.modul.nama;
-    e.jawab=k; e.tgl=Date.now(); e.due=Date.now()+DAY; e.fase=0; e.ulang=(e.ulang||0)+1;
-    S.log[st.qid]=e; save(); refresh();
+    catatSalah(m, k, L.les.modul.nama, L.les.judul);
+    refresh();
   }
   kabar(ok?'Jawaban benar.':'Belum tepat. Coba lagi.');
   mintaFokus('.fb');
@@ -734,6 +731,37 @@ function finishLesson(){
   app.innerHTML=h; pasangFokus(); window.scrollTo(0,0); refresh();
 }
 
+/* ---------------- KOMPONEN SOAL ---------------- */
+function catatSalah(it, k, modul, judul) {
+  var e = S.log[it.qid] || {qid: it.qid, tgl: 0, fase: 0, ulang: 0};
+  e.qid = it.qid; e.q = it.q; e.pilihan = it.pilihan; e.benar = it.benar; e.bahas = it.bahas;
+  e.judul = judul || ''; e.modul = modul || '';
+  e.jawab = k; e.tgl = Date.now(); e.due = Date.now() + DAY; e.fase = 0; e.ulang = (e.ulang || 0) + 1;
+  S.log[it.qid] = e; save();
+}
+function jawabKartu(state, k, it, setelah, render) {
+  if (!state || state.chosen !== null || !it || !tanya(it, k)) return;
+  var ok = (k === it.benar);
+  state.chosen = k;
+  tandaiHari();
+  if (setelah) setelah(ok);
+  kabar(ok ? 'Jawaban benar.' : 'Jawaban belum tepat.');
+  mintaFokus('.fb');
+  render();
+}
+function kartuSoal(it, k, tagCls, tagTxt, pickFn, nextFn, nextTxt) {
+  var h = '<div class="step qcard" style="margin-top:16px"><div class="qtools"><span class="tag ' + tagCls + '">' + tagTxt + '</span></div><div class="q">' + fmt(it.q) + '</div><div class="opts">';
+  it.pilihan.forEach(function (o, j) {
+    var cls = 'opt';
+    if (k !== null) { if (j === it.benar) cls += ' ok'; else if (j === k) cls += ' no'; }
+    h += '<button class="' + cls + '" data-l="' + String.fromCharCode(65 + j) + '"' + (k !== null ? ' disabled' : '') + ' onclick="' + pickFn + '(' + j + ')">' + fmt(o) + '</button>';
+  });
+  h += '</div>';
+  if (k !== null) h += '<div class="fb ' + (k === it.benar ? 'ok' : 'no') + '"><b>' + (k === it.benar ? 'Benar.' : 'Belum tepat.') + '</b> ' + fmt(it.bahas) + '</div>' +
+    '<div class="foot"><button class="btn" data-advance="next" onclick="' + nextFn + '()">' + nextTxt + '</button></div>';
+  return h + '</div>';
+}
+
 /* ---------------- UJI TOPIK ---------------- */
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function openUji(mid){
@@ -747,18 +775,13 @@ function openUji(mid){
   mintaFokus('.step.qcard'); renderUji();
 }
 function ujiPick(k){
-  if(!U||U.chosen!==null) return;
-  var it=U.qs[U.i]; if(!tanya(it,k)) return;
-  U.chosen=k; var ok=(k===it.benar);
-  tandaiHari();
-  if(ok) U.benar++; U.log.push({qid:it.qid,k:k,ok:ok});
-  if(!ok){ var qm=QMAP[it.qid]||{}; var e=S.log[it.qid]||{qid:it.qid,tgl:0,fase:0,ulang:0};
-    e.qid=it.qid; e.q=it.q; e.pilihan=it.pilihan; e.benar=it.benar; e.bahas=it.bahas;
-    e.judul=qm.judul||''; e.modul=U.m.nama;
-    e.jawab=k; e.tgl=Date.now(); e.due=Date.now()+DAY; e.fase=0; e.ulang=(e.ulang||0)+1; S.log[it.qid]=e; save(); }
-  kabar(ok?'Jawaban benar.':'Jawaban belum tepat.');
-  mintaFokus('.fb');
-  renderUji();
+  if(!U) return;
+  var it=U.qs[U.i];
+  jawabKartu(U,k,it,function(ok){
+    if(ok) U.benar++;
+    U.log.push({qid:it.qid,k:k,ok:ok});
+    if(!ok) catatSalah(it,k,U.m.nama,(QMAP[it.qid]||{}).judul||'');
+  },renderUji);
 }
 function ujiNext(){ if(!U||U.chosen===null) return; U.i++; U.chosen=null; mintaFokus(U.i<U.qs.length?'.step.qcard':'.hero'); renderUji(); }
 function renderUji(){
@@ -778,14 +801,8 @@ function renderUji(){
   var h='<div class="crumb">Uji topik · '+m.grup+' · '+m.nama+'</div>'+
         '<div class="lbar"><i style="width:'+pct+'%"></i></div>'+
         '<div class="pmeta"><span>Soal '+(U.i+1)+' / '+U.qs.length+'</span><span>Tanpa timer</span></div>'+
-        '<div class="step qcard" style="margin-top:16px"><div class="qtools"><span class="tag soal">Soal '+(U.i+1)+'</span></div><div class="q">'+fmt(it.q)+'</div><div class="opts">';
-  it.pilihan.forEach(function(o,j){
-    var cls='opt'; if(k!==null){ if(j===it.benar) cls+=' ok'; else if(j===k) cls+=' no'; }
-    h+='<button class="'+cls+'" data-l="'+String.fromCharCode(65+j)+'"'+(k!==null?' disabled':'')+' onclick="ujiPick('+j+')">'+fmt(o)+'</button>';
-  });
-  h+='</div>';
-  if(k!==null) h+='<div class="fb '+(k===it.benar?'ok':'no')+'"><b>'+(k===it.benar?'Benar.':'Belum tepat.')+'</b> '+fmt(it.bahas)+'</div><div class="foot"><button class="btn" data-advance="next" onclick="ujiNext()">'+(U.i+1<U.qs.length?'Soal berikutnya →':'Lihat hasil →')+'</button></div>';
-  app.innerHTML=h+'</div>'; pasangFokus(); window.scrollTo(0,0); refresh();
+        kartuSoal(it,k,'soal','Soal '+(U.i+1),'ujiPick','ujiNext',(U.i+1<U.qs.length?'Soal berikutnya →':'Lihat hasil →'));
+  app.innerHTML=h; pasangFokus(); window.scrollTo(0,0); refresh();
 }
 
 /* ---------------- REVIEW ---------------- */
@@ -798,23 +815,21 @@ function freshItem(e){
   if(!o){ var bt2=e.pilihan[e.benar]; var o2=shuffle(e.pilihan.slice()); o={qid:e.qid,q:e.q,pilihan:o2,benar:o2.indexOf(bt2),bahas:e.bahas}; }
   return o;
 }
-function openReview(){ R={list:dueList(),i:0,chosen:null,ok:null,item:null}; mintaFokus(R.list.length?'.step.qcard':'.hero'); renderReview(); }
+function openReview(){ R={list:dueList(),i:0,chosen:null,item:null}; mintaFokus(R.list.length?'.step.qcard':'.hero'); renderReview(); }
 function revPick(k){
-  if(!R||R.chosen!==null) return;
-  var e=R.list[R.i], it=R.item; if(!tanya(it,k)) return;
-  R.chosen=k; var ok=(k===it.benar); R.ok=ok;
-  tandaiHari();
-  e.q=it.q; e.pilihan=it.pilihan; e.benar=it.benar; e.bahas=it.bahas;
-  if(ok){
-    e.fase=Math.min((e.fase||0)+1,5);
-    var iv=[1,3,7,14,30][Math.min(e.fase,4)];
-    e.due=Date.now()+iv*DAY; e.lastOk=Date.now();
-  } else { e.fase=0; e.due=Date.now()+DAY; e.jawab=k; e.ulang=(e.ulang||0)+1; }
-  S.log[e.qid]=e; save(); refresh();
-  kabar(ok?'Jawaban benar.':'Jawaban belum tepat.');
-  mintaFokus('.fb'); renderReview();
+  if(!R) return;
+  var e=R.list[R.i], it=R.item;
+  jawabKartu(R,k,it,function(ok){
+    e.q=it.q; e.pilihan=it.pilihan; e.benar=it.benar; e.bahas=it.bahas;
+    if(ok){
+      e.fase=Math.min((e.fase||0)+1,5);
+      var iv=[1,3,7,14,30][Math.min(e.fase,4)];
+      e.due=Date.now()+iv*DAY; e.lastOk=Date.now();
+    } else { e.fase=0; e.due=Date.now()+DAY; e.jawab=k; e.ulang=(e.ulang||0)+1; }
+    S.log[e.qid]=e; save(); refresh();
+  },renderReview);
 }
-function revNext(){ if(!R||R.chosen===null) return; R.i++; R.chosen=null; R.ok=null; R.item=null; if(R.i>=R.list.length){R.i=R.list.length;} mintaFokus(R.i<R.list.length?'.step.qcard':'.hero'); renderReview(); }
+function revNext(){ if(!R||R.chosen===null) return; R.i++; R.chosen=null; R.item=null; if(R.i>=R.list.length){R.i=R.list.length;} mintaFokus(R.i<R.list.length?'.step.qcard':'.hero'); renderReview(); }
 function renderReview(){
   if(R.i>=R.list.length){
     app.innerHTML='<div class="crumb">Review</div><div class="hero"><span class="eyebrow">Beres</span><h1 class="hero-title">Tidak ada yang jatuh tempo</h1><p class="hero-meta" style="max-width:48ch">Kembali besok — yang tadi benar dijadwalkan lagi lebih panjang, yang salah muncul lagi besok. Jangan buka soal baru kalau masih ada yang bisa diulang.</p><div class="foot"><button class="btn" onclick="go(\'\')">Beranda</button></div></div>';
@@ -827,14 +842,8 @@ function renderReview(){
   var h='<div class="crumb">Review · '+(R.i+1)+' / '+R.list.length+'</div>'+
         '<div class="lbar"><i style="width:'+pct+'%"></i></div>'+
         '<div class="pmeta"><span>'+(e.modul||'Review')+'</span><span>'+(e.judul||'')+'</span></div>'+
-        '<div class="step qcard" style="margin-top:16px"><div class="qtools"><span class="tag amber">Ulang'+(it.q!==e.q?' · angka baru':'')+'</span></div><div class="q">'+fmt(it.q)+'</div><div class="opts">';
-  it.pilihan.forEach(function(o,j){
-    var cls='opt'; if(k!==null){ if(j===it.benar) cls+=' ok'; else if(j===k) cls+=' no'; }
-    h+='<button class="'+cls+'" data-l="'+String.fromCharCode(65+j)+'"'+(k!==null?' disabled':'')+' onclick="revPick('+j+')">'+fmt(o)+'</button>';
-  });
-  h+='</div>';
-  if(k!==null) h+='<div class="fb '+(R.ok?'ok':'no')+'"><b>'+(R.ok?'Benar.':'Belum tepat.')+'</b> '+fmt(it.bahas)+'</div><div class="foot"><button class="btn" data-advance="next" onclick="revNext()">'+(R.i+1<R.list.length?'Berikutnya →':'Selesai →')+'</button></div>';
-  app.innerHTML=h+'</div>'; pasangFokus(); window.scrollTo(0,0);
+        kartuSoal(it,k,'amber','Ulang'+(it.q!==e.q?' · angka baru':''),'revPick','revNext',(R.i+1<R.list.length?'Berikutnya →':'Selesai →'));
+  app.innerHTML=h; pasangFokus(); window.scrollTo(0,0);
 }
 
 /* ---------------- LOG SALAH ---------------- */
@@ -963,7 +972,10 @@ function openCek(id){
   C={les:les,qs:qids.map(function(q){return materialize(q);}),i:0,benar:0,chosen:null};
   mintaFokus('.step.qcard'); renderCek();
 }
-function cekPick(k){ if(!C||C.chosen!==null) return; var it=C.qs[C.i]; if(!tanya(it,k)) return; C.chosen=k; if(k===it.benar) C.benar++; tandaiHari(); kabar(k===it.benar?'Jawaban benar.':'Jawaban belum tepat.'); mintaFokus('.fb'); renderCek(); }
+function cekPick(k){
+  if(!C) return;
+  jawabKartu(C,k,C.qs[C.i],function(ok){ if(ok) C.benar++; },renderCek);
+}
 function cekNext(){ if(!C||C.chosen===null) return; C.i++; C.chosen=null; mintaFokus(C.i<C.qs.length?'.step.qcard':'.hero'); renderCek(); }
 function renderCek(){
   var les=C.les;
@@ -982,12 +994,8 @@ function renderCek(){
   var h='<div class="crumb">Cek prosedur · '+les.modul.nama+' · '+les.judul+'</div>'+
     '<div class="lbar"><i style="width:'+pct+'%"></i></div>'+
     '<div class="pmeta"><span>Soal '+(C.i+1)+' / '+C.qs.length+'</span><span>Angka baru, tanpa catatan</span></div>'+
-    '<div class="step qcard" style="margin-top:16px"><div class="qtools"><span class="tag blue">Soal '+(C.i+1)+'</span></div><div class="q">'+fmt(it.q)+'</div><div class="opts">';
-  it.pilihan.forEach(function(o,j){ var cls='opt'; if(k2!==null){ if(j===it.benar) cls+=' ok'; else if(j===k2) cls+=' no'; }
-    h+='<button class="'+cls+'" data-l="'+String.fromCharCode(65+j)+'"'+(k2!==null?' disabled':'')+' onclick="cekPick('+j+')">'+fmt(o)+'</button>'; });
-  h+='</div>';
-  if(k2!==null) h+='<div class="fb '+(k2===it.benar?'ok':'no')+'"><b>'+(k2===it.benar?'Benar.':'Belum tepat.')+'</b> '+fmt(it.bahas)+'</div><div class="foot"><button class="btn" data-advance="next" onclick="cekNext()">'+(C.i+1<C.qs.length?'Berikutnya →':'Lihat hasil →')+'</button></div>';
-  app.innerHTML=h+'</div>'; pasangFokus(); window.scrollTo(0,0); refresh();
+    kartuSoal(it,k2,'blue','Soal '+(C.i+1),'cekPick','cekNext',(C.i+1<C.qs.length?'Berikutnya →':'Lihat hasil →'));
+  app.innerHTML=h; pasangFokus(); window.scrollTo(0,0); refresh();
 }
 
 /* ---------------- DRILL ---------------- */
@@ -1041,16 +1049,13 @@ function startDrill(target, n){
   mintaFokus('.step.qcard'); renderDrill();
 }
 function drillPick(k){
-  if(!D||D.chosen!==null) return;
-  var it=D.qs[D.i]; if(!tanya(it,k)) return;
-  D.chosen=k; D.ms+=Date.now()-D.qT;
-  tandaiHari();
-  if(k===it.benar) D.benar++;
-  else { var qm=QMAP[it.qid]||{}; var e=S.log[it.qid]||{qid:it.qid,tgl:0,fase:0,ulang:0};
-    e.qid=it.qid; e.q=it.q; e.pilihan=it.pilihan; e.benar=it.benar; e.bahas=it.bahas; e.judul=qm.judul||D.judul; e.modul=D.sub;
-    e.jawab=k; e.tgl=Date.now(); e.due=Date.now()+DAY; e.fase=0; e.ulang=(e.ulang||0)+1; S.log[it.qid]=e; save(); }
-  kabar(k===it.benar?'Jawaban benar.':'Jawaban belum tepat.');
-  mintaFokus('.fb'); renderDrill();
+  if(!D) return;
+  var it=D.qs[D.i];
+  jawabKartu(D,k,it,function(ok){
+    D.ms+=Date.now()-D.qT;
+    if(ok) D.benar++;
+    else catatSalah(it,k,D.sub,(QMAP[it.qid]||{}).judul||D.judul||'');
+  },renderDrill);
 }
 function drillNext(){ if(!D||D.chosen===null) return; D.i++; D.chosen=null; D.qT=Date.now(); mintaFokus(D.i<D.n?'.step.qcard':'.hero'); renderDrill(); }
 function mmss(ms){ var s=Math.round(ms/1000), m=Math.floor(s/60); s=s%60; return m+':'+(s<10?'0':'')+s; }
@@ -1070,12 +1075,8 @@ function renderDrill(){
   var h='<div class="crumb">Drill · '+D.sub+'</div>'+
     '<div class="lbar"><i style="width:'+pct+'%"></i></div>'+
     '<div class="pmeta"><span>Soal '+(D.i+1)+' / '+D.n+' · benar '+D.benar+'</span><span>'+mmss(Date.now()-D.t0)+'</span></div>'+
-    '<div class="step qcard" style="margin-top:16px"><div class="qtools"><span class="tag soal">Soal '+(D.i+1)+'</span></div><div class="q">'+fmt(it.q)+'</div><div class="opts">';
-  it.pilihan.forEach(function(o,j){ var cls='opt'; if(k!==null){ if(j===it.benar) cls+=' ok'; else if(j===k) cls+=' no'; }
-    h+='<button class="'+cls+'" data-l="'+String.fromCharCode(65+j)+'"'+(k!==null?' disabled':'')+' onclick="drillPick('+j+')">'+fmt(o)+'</button>'; });
-  h+='</div>';
-  if(k!==null) h+='<div class="fb '+(k===it.benar?'ok':'no')+'"><b>'+(k===it.benar?'Benar.':'Belum tepat.')+'</b> '+fmt(it.bahas)+'</div><div class="foot"><button class="btn" data-advance="next" onclick="drillNext()">'+(D.i+1<D.n?'Soal berikutnya →':'Lihat hasil →')+'</button></div>';
-  app.innerHTML=h+'</div>'; pasangFokus(); window.scrollTo(0,0); refresh();
+    kartuSoal(it,k,'soal','Soal '+(D.i+1),'drillPick','drillNext',(D.i+1<D.n?'Soal berikutnya →':'Lihat hasil →'));
+  app.innerHTML=h; pasangFokus(); window.scrollTo(0,0); refresh();
 }
 
 
