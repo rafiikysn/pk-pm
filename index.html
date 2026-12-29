@@ -2152,6 +2152,103 @@ PROSEDUR['pm-data-2']={nama:'Peluang & prediksi dari data',kapan:'Kalau ada "per
         })())
     },
 
+    'pk-bil-3': {
+      setelah: 0, ket: 'Faktor prima 12 = 2² × 3 dan 18 = 2 × 3². FPB ambil faktor yang sama dengan pangkat terkecil; KPK ambil semua faktor dengan pangkat terbesar.',
+      svg: svg('Faktor prima 12 dan 18 dengan FPB 6 dan KPK 36',
+        T(20, 28, '12 dan 18: faktor prima', 't-ink') +
+        T(44, 68, '12', 't-ink', 'end') +
+        box(64, 46, 32, 32, 'fill-blue', 7) + T(80, 68, '2', 't-ink', 'middle') +
+        box(102, 46, 32, 32, 'fill-s2', 7) + T(118, 68, '2', 't-ink', 'middle') +
+        box(140, 46, 32, 32, 'fill-soft', 7) + T(156, 68, '3', 't-ink', 'middle') +
+        T(184, 68, '= 2² × 3') +
+        T(44, 110, '18', 't-ink', 'end') +
+        box(64, 88, 32, 32, 'fill-blue', 7) + T(80, 110, '2', 't-ink', 'middle') +
+        box(102, 88, 32, 32, 'fill-soft', 7) + T(118, 110, '3', 't-ink', 'middle') +
+        box(140, 88, 32, 32, 'fill-s2', 7) + T(156, 110, '3', 't-ink', 'middle') +
+        T(184, 110, '= 2 × 3²') +
+        T(20, 160, 'FPB = faktor sama: 2 × 3 = 6', 't-acc') +
+        T(20, 196, 'KPK = pangkat terbesar: 2² × 3² = 36', 't-ink'))
+    },
+
+    'pk-alj-6': {
+      setelah: 0, ket: 'Barisan aritmetika bertambah dengan beda tetap; barisan geometri dikali dengan rasio tetap.',
+      svg: svg('Barisan aritmetika beda 3 dan barisan geometri rasio 2',
+        (function () {
+          var s = '', i, xs = [48, 138, 228, 318, 408], a = [2, 5, 8, 11, 14], g = [3, 6, 12, 24, 48];
+          s += T(20, 22, 'Aritmetika: beda +3', 't-ink') + line(38, 76, 440, 76, 'ln');
+          for (i = 0; i < xs.length; i++) {
+            s += dot(xs[i], 76, 5, 'dot') + T(xs[i], 102, String(a[i]), '', 'middle');
+            if (i < xs.length - 1) s += '<path d="M' + (xs[i] + 10) + ' 62 H' + (xs[i + 1] - 16) + ' M' + (xs[i + 1] - 22) + ' 56 L' + (xs[i + 1] - 16) + ' 62 L' + (xs[i + 1] - 22) + ' 68" class="ln"/>' +
+              T((xs[i] + xs[i + 1]) / 2, 48, '+3', 't-acc', 'middle');
+          }
+          s += T(20, 128, 'Geometri: rasio ×2', 't-ink') + line(32, 182, 438, 182, 'ln');
+          for (i = 0; i < xs.length; i++) {
+            s += dot(xs[i], 182, 5, 'dot-amb') + T(xs[i], 208, String(g[i]), '', 'middle');
+            if (i < xs.length - 1) s += '<path d="M' + (xs[i] + 10) + ' 168 H' + (xs[i + 1] - 16) + ' M' + (xs[i + 1] - 22) + ' 162 L' + (xs[i + 1] - 16) + ' 168 L' + (xs[i + 1] - 22) + ' 174" class="ln"/>' +
+              T((xs[i] + xs[i + 1]) / 2, 154, '×2', 't-acc', 'middle');
+          }
+          return s;
+        })())
+    },
+
+    'pk-sta-3': {
+      setelah: 0, ket: 'Dari 3 orang dipilih 2. Kalau urutan penting (permutasi) ada 6 susunan; kalau urutan tidak penting (kombinasi) AB dan BA dihitung satu, jadi 3 tim.',
+      svg: svg('Permutasi enam susunan dan kombinasi tiga tim dari tiga orang',
+        (function () {
+          var s = '', i, L = ['AB', 'BA', 'AC', 'CA', 'BC', 'CB'], R = ['AB', 'AC', 'BC'], xl = [20, 88, 156], xr = [270, 338, 406];
+          s += T(20, 24, '3 orang, pilih 2', 't-ink') +
+            T(20, 56, 'Permutasi', 't-ink') + T(270, 56, 'Kombinasi', 't-ink') +
+            T(20, 84, 'urutan penting') + T(270, 84, 'urutan tidak penting');
+          for (i = 0; i < 6; i++) {
+            var yy = 98 + (i < 3 ? 0 : 42);
+            s += box(xl[i % 3], yy, 60, 32, 'fill-s2', 8) + T(xl[i % 3] + 30, yy + 22, L[i], 't-ink', 'middle');
+          }
+          for (i = 0; i < 3; i++) s += box(xr[i], 98, 60, 32, 'fill-soft', 8) + T(xr[i] + 30, 120, R[i], 't-ink', 'middle');
+          s += T(270, 154, 'AB = BA (satu tim)', 't-acc') +
+            T(20, 202, '6 susunan', 't-acc') + T(270, 202, '3 tim', 't-acc');
+          return s;
+        })())
+    },
+
+    'pm-geo-1': {
+      setelah: 0, ket: 'Skala 1 : 250.000 berarti 1 cm di peta = 2,5 km di lapangan. Jarak gambar 4 cm dikali 250.000 menjadi 1.000.000 cm = 10 km.',
+      svg: svg('Penggaris peta skala 1 banding 250 ribu dengan jarak 4 cm menjadi 10 km',
+        T(24, 26, 'Skala 1 : 250.000', 't-ink') +
+        T(24, 54, '1 cm di peta = 2,5 km di lapangan') +
+        T(156, 84, '4 cm', 't-acc', 'middle') +
+        '<path d="M36 98 V90 H276 V98" class="ln-ink"/>' +
+        line(36, 110, 396, 110, 'ln') +
+        '<path d="M36 110 H276" class="ln-ink"/>' +
+        (function () {
+          var s = '', i;
+          for (i = 0; i <= 6; i++) {
+            var x = 36 + i * 60;
+            s += line(x, 103, x, 117, 'ln') + T(x, 136, String(i), '', 'middle');
+          }
+          return s + T(414, 136, 'cm', '', 'start');
+        })() +
+        T(24, 168, '4 × 250.000 = 1.000.000 cm', 't-acc') +
+        T(24, 198, '= 10 km', 't-ink'))
+    },
+
+    'pm-data-1': {
+      setelah: 0, ket: 'Diagram lingkaran dari 200 siswa: olahraga 40%, musik 25%, baca 20%, lainnya 15%. Satu putaran penuh 360° = 100%.',
+      svg: svg('Diagram lingkaran olahraga 40 persen, musik 25 persen, baca 20 persen, lainnya 15 persen',
+        '<path d="M140 112 L140 40 A72 72 0 0 1 182.32 170.25 Z" class="fill-blue"/>' +
+        '<path d="M140 112 L182.32 170.25 A72 72 0 0 1 81.75 154.32 Z" class="fill-amb"/>' +
+        '<path d="M140 112 L81.75 154.32 A72 72 0 0 1 81.75 69.68 Z" class="fill-soft"/>' +
+        '<path d="M140 112 L81.75 69.68 A72 72 0 0 1 140 40 Z" class="fill-s2"/>' +
+        T(182, 103, '40%', 't-ink', 'middle') +
+        T(133, 160, '25%', 't-ink', 'middle') +
+        T(96, 117, '20%', 't-ink', 'middle') +
+        T(121, 80, '15%', 't-ink', 'middle') +
+        box(240, 52, 14, 14, 'fill-blue', 3) + T(264, 66, 'Olahraga 40%') +
+        box(240, 82, 14, 14, 'fill-amb', 3) + T(264, 96, 'Musik 25%') +
+        box(240, 112, 14, 14, 'fill-soft', 3) + T(264, 126, 'Baca 20%') +
+        box(240, 142, 14, 14, 'fill-s2', 3) + T(264, 156, 'Lainnya 15%') +
+        T(240, 194, 'total 200 siswa', 't-ink'))
+    },
+
     'pm-bil-2': {
       setelah: 0, ket: 'Dua benda saling mendekat: kecepatannya dijumlah, lalu waktu = jarak ÷ jumlah kecepatan.',
       svg: svg('Dua mobil saling mendekat sejauh 180 km',

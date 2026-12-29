@@ -53,6 +53,8 @@ Streak harian (`S.streak`) ditandai lewat `tandaiHari()` saat jawaban pertama di
 
 `scripts/uji.js` memeriksa 169 soal tetap dan 2.000 variasi per generator: jumlah pilihan 4, kunci ada di pilihan, pilihan unik, tidak ada `NaN/undefined/Infinity`, desimal memakai koma, dan Rupiah memakai pemisah ribuan. Tes ini tidak menghitung ulang kebenaran matematika soal.
 
+`scripts/uji-ui.mjs` menguji UI di browser nyata (opsional, tidak dipanggil build): guard tombol `1`–`4`, streak saat jawab, perpindahan fokus, `aria-live`, skip-link, rute dan semua pelajaran, tombol tema, overflow horizontal, serta geometri teks 15 ilustrasi di lebar 390 dan 320. Butuh Node 22+ dan Chrome/Chromium/Brave (`CHROME_BIN`).
+
 ## Ilustrasi
 
 Gambar materi ada di `src/data/13-ilustrasi.js` sebagai `window.GAMBAR`, dipetakan per id pelajaran:
@@ -65,7 +67,7 @@ window.GAMBAR['pk-bil-1'] = {
 };
 ```
 
-Ilustrasi tidak menambah langkah, jadi indeks `langkah` dan `GENMAP` tetap aman. Warnai SVG lewat class bawaan (`ln`, `ln-ink`, `fill-soft`, `fill-amb`, `fill-blue`, `fill-s2`, `t-ink`, `t-acc`, `dot`, `dot-amb`) supaya ikut tema terang/gelap. Di layar sempit font teks SVG dinaikkan bertahap lewat media query (15–19px di viewBox) agar tetap terbaca saat SVG diperkecil.
+Ilustrasi tidak menambah langkah, jadi indeks `langkah` dan `GENMAP` tetap aman. Saat ini ada 15 pelajaran bergambar. Warnai SVG lewat class bawaan (`ln`, `ln-ink`, `fill-soft`, `fill-amb`, `fill-blue`, `fill-s2`, `t-ink`, `t-acc`, `dot`, `dot-amb`) supaya ikut tema terang/gelap. Di layar sempit font teks SVG dinaikkan bertahap lewat media query (15–19px di viewBox) agar tetap terbaca saat SVG diperkecil.
 
 ## Tema
 

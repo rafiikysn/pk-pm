@@ -59,6 +59,14 @@ python3 scripts/build.py
 
 Setiap build menguji soal tetap dan 2.000 variasi per generator: pilihan harus 4, kunci jawaban ada di pilihan, pilihan tidak kembar, teks tidak rusak, dan format angka (desimal pakai koma, Rupiah pakai pemisah ribuan) dicek.
 
+Uji UI browser bersifat opsional (keyboard, fokus, streak, rute, tema, dan geometri ilustrasi). Butuh Node 22+ dan Chrome/Chromium/Brave:
+
+```bash
+CHROME_BIN=/path/ke/chrome node scripts/uji-ui.mjs
+```
+
+Uji ini tidak dipanggil otomatis oleh build supaya build tetap bisa jalan tanpa browser.
+
 Edit file di `src/`, bukan `index.html`.
 
 | Lokasi | Isi |
@@ -67,6 +75,7 @@ Edit file di `src/`, bukan `index.html`.
 | `src/data/` | Materi, generator soal, kartu prosedur, dan ilustrasi (`13-ilustrasi.js`) |
 | `scripts/build.py` | Menggabungkan `src/` menjadi `index.html` |
 | `scripts/uji.js` | Uji otomatis soal |
+| `scripts/uji-ui.mjs` | Uji UI browser (opsional) |
 
 Format materi, cara menambah generator, dan jadwal pengulangan dijelaskan di [catatan teknis](docs/TEKNIS.md).
 
