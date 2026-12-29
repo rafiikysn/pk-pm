@@ -7,7 +7,7 @@ PK · PM helps students learn mathematics from the fundamentals by practicing so
 ![Output](https://img.shields.io/badge/output-single%20HTML-lightgrey)
 ![Offline](https://img.shields.io/badge/offline-ready-blue)
 
-**Live demo:** https://rafiikysn.github.io/PK-PM/
+**Live demo:** https://rafiikysn.github.io/pk-pm/
 
 ## Table of Contents
 
@@ -131,8 +131,8 @@ Indexes in `GENMAP` and the Log Salah depend on step positions. Add new steps at
 No installation or build step is required to use the app.
 
 ```bash
-git clone https://github.com/rafiikysn/PK-PM.git
-cd PK-PM
+git clone https://github.com/rafiikysn/pk-pm.git
+cd pk-pm
 ```
 
 Open `index.html` in a modern browser. Optionally, serve the directory locally:
