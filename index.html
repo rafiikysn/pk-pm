@@ -634,6 +634,41 @@ footer a{color:inherit}
   .q{font-size:18px}
   .segbtn{font-size:16px;min-height:54px}
 }
+
+/* ================= GERAK & TRANSISI ================= */
+@keyframes masukHalaman{
+  from{opacity:.45;transform:translateY(6px)}
+  to{opacity:1;transform:none}
+}
+@keyframes masukElemen{
+  from{opacity:.25;transform:translateY(5px)}
+  to{opacity:1;transform:none}
+}
+@keyframes munculChip{
+  from{opacity:.35;transform:scale(.72)}
+  to{opacity:1;transform:scale(1)}
+}
+#app.masuk{animation:masukHalaman .2s cubic-bezier(.2,.8,.2,1) both}
+.step:focus,.hero:focus{animation:masukElemen .18s cubic-bezier(.2,.8,.2,1) both}
+.step.qcard .fb,.prosedur-sukses .pcontoh,.step.qcard .tag{animation:masukElemen .18s cubic-bezier(.2,.8,.2,1) both}
+.opt.ok::before,.opt.no::before{animation:munculChip .18s cubic-bezier(.2,1.3,.4,1) both}
+
+.btn,.btn-light,.navitem,.opt,.chip,.segbtn,.dtab,.hchip,.themebtn,.streakpill,.stamp,
+.homelesson,.lessonrow,.hrow,.introlink,.pstep,.guidelink,.flink,.backlink,.go,
+.segs i,.pstep .ptog,.tabbar .navitem svg,.themebtn svg{
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease,
+             transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .14s ease;
+}
+.btn:not(:disabled):hover,.btn-light:hover{transform:translateY(-1px)}
+.btn-light:hover{box-shadow:0 5px 14px -8px rgba(0,0,0,.45)}
+.btn:active:not(:disabled),.btn-light:active,.opt:active:not(:disabled),.chip:active:not(:disabled),
+.segbtn:active,.hchip:active,.navitem:active{transform:translateY(1px) scale(.985)}
+.introlink:hover .btn-light{transform:translateX(-2px)}
+.homelesson:hover .chev{border-color:var(--accent);transform:rotate(45deg) translate(2px,2px)}
+.lessonrow:hover .go,.hrow:hover .go{transform:translateX(2px)}
+.hrow:hover .hname{color:var(--accent)}
+.tabbar .navitem.on svg{transform:translateY(-1px)}
+.themebtn:hover svg{transform:rotate(-14deg)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -3514,6 +3549,9 @@ function router(){
   else viewHome();
   setNav(v);
   refresh();
+  app.classList.remove('masuk');
+  void app.offsetWidth;
+  app.classList.add('masuk');
   if(!BOOT){
     setTimeout(function(){
       var ae=document.activeElement;
