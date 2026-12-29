@@ -17,9 +17,16 @@ function periksa(di, s) {
   const pilihan = (s.pilihan || []).map(String);
   const benar = typeof s.benar === 'number' ? pilihan[s.benar] : String(s.benar);
   if (pilihan.length < 2) lapor(di, 'pilihan kurang dari 2', s);
+  if (pilihan.length !== 4) lapor(di, 'pilihan bukan 4', s);
   if (!pilihan.includes(benar)) lapor(di, 'kunci tidak ada di pilihan', s);
   if (new Set(pilihan).size !== pilihan.length) lapor(di, 'ada pilihan kembar', s);
-  if (/undefined|NaN|Infinity/.test([s.q, ...pilihan, s.bahas].join(' '))) lapor(di, 'teks rusak', s);
+  const teks = [s.q, ...pilihan, s.bahas].join(' ');
+  if (/undefined|NaN|Infinity/.test(teks)) lapor(di, 'teks rusak', s);
+  const titik = (teks.match(/\d+\.\d+/g) || [])
+    .filter(t => !/^\d{1,3}(\.\d{3})+$/.test(t) && !/^\d{1,2}\.00$/.test(t));
+  if (titik.length) lapor(di, 'desimal pakai titik: ' + titik[0], s);
+  if (/Rp\d{4,}\b/.test(teks)) lapor(di, 'Rp tanpa pemisah ribuan', s);
+  if (/Rp[−-]/.test(teks)) lapor(di, 'Rp negatif', s);
 }
 
 let statis = 0;

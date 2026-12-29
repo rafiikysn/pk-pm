@@ -50,7 +50,7 @@
           return s +
             T(236, 106, '25%', 't-acc') +
             T(236, 132, '25 dari 100 kotak') +
-            T(236, 156, '= 1 dari 4 bagian');
+            T(236, 162, '= 1 dari 4 bagian');
         })())
     },
 
@@ -72,10 +72,10 @@
     'pk-alj-5': {
       setelah: 0, ket: 'Grafik y = 2x − 3. Dari satu titik ke titik berikutnya: naik 2 satuan, geser kanan 1 satuan.',
       svg: svg('Grafik y = 2x - 3 dengan kemiringan 2',
-        T(20, 26, 'naik 2, geser kanan 1 · m = 2', 't-acc') +
+        T(20, 24, 'naik 2, geser kanan 1 · m = 2', 't-acc') +
         '<path d="M48 120 H450" class="ln"/>' +
         '<path d="M150 196 V42" class="ln"/>' +
-        T(458, 124, 'x', '', 'start') + T(142, 46, 'y', '', 'end') +
+        T(458, 124, 'x', '', 'start') + T(142, 50, 'y', '', 'end') +
         '<path d="M105 185 L330 55" class="ln-ink"/>' +
         dot(150, 159, 5, 'dot-amb') + T(162, 180, 'c = −3') +
         '<path d="M262 94 H307 M307 94 V68" class="ln" stroke-dasharray="4 4"/>' +
@@ -172,7 +172,7 @@
         '<path d="M140 110 H200 M200 104 L208 110 L200 116" class="ln-ink"/>' +
         '<path d="M340 110 H280 M280 104 L272 110 L280 116" class="ln-ink"/>' +
         T(240, 170, 'bertemu: W = 180 ÷ (40 + 50) = 2 jam', 't-acc', 'middle') +
-        T(240, 192, 'kecepatan dijumlah karena saling mendekat', '', 'middle'))
+        T(240, 198, 'kecepatan dijumlah karena saling mendekat', '', 'middle'))
     }
   };
 })();

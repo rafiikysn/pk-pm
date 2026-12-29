@@ -40,6 +40,19 @@ Notasi matematika cukup ditulis sebagai teks (`a/b`, `x^2`, `√(x+1)`), lalu di
 
 Soal yang baru masuk Log Salah jatuh tempo setelah 1 hari.
 
+Streak harian (`S.streak`) ditandai lewat `tandaiHari()` saat jawaban pertama diberikan atau kartu prosedur selesai — bukan saat pelajaran/uji/review dibuka. Membuka lalu menutup halaman tanpa menjawab tidak menaikkan streak.
+
+## Aksesibilitas dan keyboard
+
+- Tombol `1`–`4` divalidasi terhadap jumlah pilihan soal lewat `tanya()`; tombol di luar itu diabaikan dan tidak mencatat jawaban ke Log Salah.
+- Setelah menjawab, fokus pindah ke kotak feedback (`.fb`), dan teksnya diumumkan lewat `#live` (`aria-live="polite"`).
+- `Enter` melanjutkan ke langkah/soal berikutnya; fokus dipindahkan ke langkah baru, bukan jatuh ke `<body>`.
+- Skip-link `Lewati ke konten` memindahkan fokus ke `<main id="app">`; navigasi aktif memakai `aria-current="page"`.
+
+## Uji otomatis
+
+`scripts/uji.js` memeriksa 169 soal tetap dan 2.000 variasi per generator: jumlah pilihan 4, kunci ada di pilihan, pilihan unik, tidak ada `NaN/undefined/Infinity`, desimal memakai koma, dan Rupiah memakai pemisah ribuan. Tes ini tidak menghitung ulang kebenaran matematika soal.
+
 ## Ilustrasi
 
 Gambar materi ada di `src/data/13-ilustrasi.js` sebagai `window.GAMBAR`, dipetakan per id pelajaran:
@@ -52,11 +65,11 @@ window.GAMBAR['pk-bil-1'] = {
 };
 ```
 
-Ilustrasi tidak menambah langkah, jadi indeks `langkah` dan `GENMAP` tetap aman. Warnai SVG lewat class bawaan (`ln`, `ln-ink`, `fill-soft`, `fill-amb`, `fill-blue`, `fill-s2`, `t-ink`, `t-acc`, `dot`, `dot-amb`) supaya ikut tema terang/gelap.
+Ilustrasi tidak menambah langkah, jadi indeks `langkah` dan `GENMAP` tetap aman. Warnai SVG lewat class bawaan (`ln`, `ln-ink`, `fill-soft`, `fill-amb`, `fill-blue`, `fill-s2`, `t-ink`, `t-acc`, `dot`, `dot-amb`) supaya ikut tema terang/gelap. Di layar sempit font teks SVG dinaikkan bertahap lewat media query (15–19px di viewBox) agar tetap terbaca saat SVG diperkecil.
 
 ## Tema
 
-Tema disimpan di `localStorage` kunci `snbt-tema` (`light` / `dark`), dipasang ke `<html data-theme>`. Kalau belum ada, ikut `prefers-color-scheme`. Semua warna lewat CSS variable di `src/app.html`.
+Tema disimpan di `localStorage` kunci `snbt-tema` (`light` / `dark`), dipasang ke `<html data-theme>`. Kalau belum ada, ikut `prefers-color-scheme`. Semua warna lewat CSS variable di `src/app.html`; warna teks di atas tombol/lencana solid pakai `--solid-ink` dan warna hover tombol utama pakai `--accent-hover` (jangan override warna `.btn` lewat selector tema, karena akan mengalahkan `.btn.ghost`).
 
 ## Penyimpanan
 

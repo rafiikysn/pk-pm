@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101211" media="(prefers-color-scheme: dark)">
@@ -15,6 +15,7 @@
   --ink:#191B19; --ink2:#40453F; --mut:#666C66;
   --line:#E6E6E0; --line2:#D3D4CC;
   --accent:#14695A; --accent-soft:#E2F0EC; --accent-ink:#0E4F43;
+  --accent-hover:#0F5749; --solid-ink:#fff;
   --red:#B23A2C; --redbg:#FBECE9;
   --blue:#2A5AA0; --bluebg:#EAF0F8; --blueink:#1F4478;
   --green:#1A7A4C; --greenbg:#E6F3EC; --greenink:#145C39;
@@ -30,6 +31,7 @@
   --ink:#E9ECE9; --ink2:#C2C8C2; --mut:#959D96;
   --line:#2A2F2C; --line2:#39403B;
   --accent:#5FC9B2; --accent-soft:#143029; --accent-ink:#A9E8D8;
+  --accent-hover:#7AD8C3; --solid-ink:#0C1F1A;
   --red:#F0907F; --redbg:#32201D; --green:#74D29E; --greenbg:#15281E; --greenink:#9BE3B9;
   --blue:#8FB2F2; --bluebg:#1A2434; --blueink:#B9CFF8;
   --amber:#E3B362; --amberbg:#2C2416;
@@ -42,6 +44,7 @@
     --ink:#E9ECE9; --ink2:#C2C8C2; --mut:#959D96;
     --line:#2A2F2C; --line2:#39403B;
     --accent:#5FC9B2; --accent-soft:#143029; --accent-ink:#A9E8D8;
+    --accent-hover:#7AD8C3; --solid-ink:#0C1F1A;
     --red:#F0907F; --redbg:#32201D; --green:#74D29E; --greenbg:#15281E; --greenink:#9BE3B9;
     --blue:#8FB2F2; --bluebg:#1A2434; --blueink:#B9CFF8;
     --amber:#E3B362; --amberbg:#2C2416;
@@ -58,7 +61,11 @@ body{
 }
 button{color:inherit;font-family:inherit}
 ::selection{background:var(--accent-soft);color:var(--accent-ink)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skiplink{position:fixed;top:-64px;left:12px;z-index:100;background:var(--accent);color:var(--solid-ink);padding:10px 14px;border:0;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.skiplink:focus{top:10px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+main:focus,.step:focus,.hero:focus{outline:none}
 
 /* ---------- progress bar ---------- */
 .progress-top{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:60}
@@ -86,14 +93,13 @@ button{color:inherit;font-family:inherit}
 :root[data-theme="dark"] .themebtn .ic-moon{display:none}
 
 .nav{display:flex;flex-direction:column;gap:2px}
-.navitem{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:10px;padding:9px 10px;font-size:14.5px;font-weight:500;cursor:pointer;text-align:left;color:var(--ink2);min-height:40px}
+.navitem{position:relative;display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:10px;padding:9px 10px;font-size:14.5px;font-weight:500;cursor:pointer;text-align:left;color:var(--ink2);min-height:40px}
 .navitem svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 .navitem:hover{background:var(--surface2);color:var(--ink)}
 .navitem.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
 .navitem.on svg{opacity:1}
 .navitem .badge{margin-left:auto}
-.badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;font-size:11.5px;font-weight:650;background:var(--accent);color:#fff}
-:root[data-theme="dark"] .badge{color:#0C1F1A}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;font-size:11.5px;font-weight:650;background:var(--accent);color:var(--solid-ink)}
 .badge.zero{display:none}
 
 .sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:0 4px}
@@ -164,24 +170,25 @@ a{color:var(--accent);text-underline-offset:3px}
 .lessonrow:hover{background:var(--surface2)}
 .lessonrow:hover .go{color:var(--accent)}
 .num{width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:650;border-radius:50%;border:1px solid var(--line2);color:var(--mut);background:var(--surface);font-variant-numeric:tabular-nums}
-.lessonrow.done .num{background:var(--accent);border-color:var(--accent);color:#fff}
-:root[data-theme="dark"] .lessonrow.done .num{color:#0C1F1A}
+.lessonrow.done .num{background:var(--accent);border-color:var(--accent);color:var(--solid-ink)}
+.lessonrow:focus-visible{outline-offset:-2px}
 .ttl{display:flex;flex-direction:column;font-size:15px;font-weight:600;line-height:1.35;min-width:0;letter-spacing:-.005em}
 .meta{font-size:13px;font-weight:400;color:var(--mut);margin-top:2px;letter-spacing:0}
 .go{font-size:0;color:var(--mut);transition:color .12s,transform .12s;white-space:nowrap}
 .go::after{content:"›";font-size:20px;line-height:1}
 
 /* ---------- buttons ---------- */
-.btn{font-family:var(--sans);font-weight:600;font-size:14.5px;background:var(--accent);color:#fff;border:1px solid transparent;border-radius:10px;padding:11px 18px;cursor:pointer;transition:background .12s,transform .08s;min-height:44px}
-:root[data-theme="dark"] .btn{color:#0C1F1A}
-.btn:hover{background:#0F5749}
-:root[data-theme="dark"] .btn:hover{background:#7AD8C3}
+.btn{font-family:var(--sans);font-weight:600;font-size:14.5px;background:var(--accent);color:var(--solid-ink);border:1px solid transparent;border-radius:10px;padding:11px 18px;cursor:pointer;transition:background .12s,color .12s,border-color .12s,transform .08s;min-height:44px}
+.btn:hover{background:var(--accent-hover)}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line2)}
-.btn.ghost:hover{background:var(--surface2);border-color:var(--mut)}
+.btn.ghost:hover{background:var(--surface2);border-color:var(--mut);color:var(--ink)}
 .btn.sm{font-size:13.5px;padding:8px 13px;min-height:36px}
 .btn:disabled{opacity:.45;cursor:default}
+.btn:disabled:hover{background:var(--accent)}
+.btn.ghost:disabled:hover{background:var(--surface);border-color:var(--line2)}
 .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.foot .btn{min-height:44px}
 .kbdhint{margin-left:auto;font-size:12.5px;color:var(--mut)}
 
 /* ---------- lesson steps ---------- */
@@ -216,9 +223,9 @@ a{color:var(--accent);text-underline-offset:3px}
 .opt::before{content:attr(data-l);font-size:12px;font-weight:650;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--surface2);color:var(--mut);flex:none;margin-top:0}
 .opt:hover{border-color:var(--mut);background:var(--surface2)}
 .opt.ok{border-color:var(--green);background:var(--greenbg);color:var(--ink)}
-.opt.ok::before{content:"✓";background:var(--green);color:#fff;border-color:var(--green)}
+.opt.ok::before{content:"✓";background:var(--green);color:var(--solid-ink);border-color:var(--green)}
 .opt.no{border-color:var(--red);background:var(--redbg);color:var(--ink)}
-.opt.no::before{content:"✕";background:var(--red);color:#fff}
+.opt.no::before{content:"✕";background:var(--red);color:var(--solid-ink)}
 .opt[disabled]{cursor:default}
 .opt[disabled]:hover{background:var(--surface);border-color:var(--line2)}
 .opt.ok[disabled]:hover{background:var(--greenbg);border-color:var(--green)}
@@ -239,6 +246,11 @@ a{color:var(--accent);text-underline-offset:3px}
 .ilustrasi svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
 .ilustrasi figcaption{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--mut);text-align:center}
 .ilustrasi svg text{font-family:var(--sans);fill:var(--mut);font-size:13.5px;font-weight:450}
+@media (max-width:520px){.ilustrasi{padding:16px 12px 12px}}
+@media (max-width:500px){.ilustrasi svg text{font-size:15px}}
+@media (max-width:440px){.ilustrasi svg text{font-size:16.5px}}
+@media (max-width:400px){.ilustrasi svg text{font-size:18px}}
+@media (max-width:350px){.ilustrasi svg text{font-size:19px}}
 .ilustrasi svg .t-ink{fill:var(--ink);font-weight:600}
 .ilustrasi svg .t-acc{fill:var(--accent-ink);font-weight:650}
 .ilustrasi svg .ln{stroke:var(--line2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -256,6 +268,7 @@ a{color:var(--accent);text-underline-offset:3px}
 .chip::before{content:"";width:16px;height:16px;border:1.5px solid var(--line2);border-radius:5px;flex:none;margin-top:3px;background:var(--surface)}
 .chip:hover{border-color:var(--mut);background:var(--surface2)}
 .chip.used{opacity:.4;text-decoration:line-through;cursor:default}
+.chip.used:hover{background:var(--surface);border-color:var(--line2)}
 .chip.used::before{background:var(--line2);border-color:var(--line2)}
 .chip.bad{border-color:var(--red);background:var(--redbg)}
 .chip.big{align-items:center;padding:15px 16px}
@@ -269,8 +282,7 @@ ol.ord li{counter-increment:st;position:relative;padding:10px 0 10px 40px;border
 ol.ord li::before{content:counter(st);position:absolute;left:0;top:9px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:650;border-radius:50%;background:var(--surface2);color:var(--mut)}
 ol.ord li.ph{counter-increment:none;color:var(--mut)}
 ol.ord li.ph::before{content:"…"}
-ol.ord.solved li::before{background:var(--accent);color:#fff}
-:root[data-theme="dark"] ol.ord.solved li::before{color:#0C1F1A}
+ol.ord.solved li::before{background:var(--accent);color:var(--solid-ink)}
 
 .prose{max-width:64ch}
 .prose>ol{list-style:none;counter-reset:n;margin:18px 0 0;padding:0}
@@ -294,6 +306,7 @@ ol.ord.solved li::before{background:var(--accent);color:#fff}
   .navitem{flex:1;flex-direction:column;gap:3px;justify-content:center;padding:6px 2px;font-size:10.5px;font-weight:500;text-align:center;border-radius:10px;min-height:48px}
   .navitem svg{width:20px;height:20px}
   .navitem .badge{position:absolute;top:4px;right:calc(50% - 26px);margin:0;min-width:16px;height:16px;font-size:10px;padding:0 4px}
+  .themebtn{width:38px;height:38px}
   .side .sidefoot{display:none}
   .page{margin-left:0}
   main{padding:20px 16px 100px}
@@ -322,6 +335,7 @@ ol.ord.solved li::before{background:var(--accent);color:#fff}
 </style>
 </head>
 <body>
+<button class="skiplink" type="button" onclick="lewatiKeKonten()">Lewati ke konten</button>
 <div class="progress-top"><i class="js-prog"></i></div>
 
 <aside class="side">
@@ -374,9 +388,10 @@ ol.ord.solved li::before{background:var(--accent);color:#fff}
 </aside>
 
 <div class="page">
-  <main id="app"></main>
+  <main id="app" tabindex="-1"></main>
   <footer id="foot"></footer>
 </div>
+<div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
 window.MODUL=[];
@@ -846,10 +861,11 @@ H.p=function(a){return a[Math.floor(Math.random()*a.length)];};
 H.gcd=function(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;};
 H.fr=function(a,b){if(b<0){a=-a;b=-b;}var sg=a<0?'−':'';a=Math.abs(a);var g=H.gcd(a,b);a/=g;b/=g;return sg+(b===1?String(a):'\\frac{'+a+'}{'+b+'}');};
 H.row=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
-H.rp=function(n){return 'Rp'+H.row(n);};
+H.rp=function(n){return 'Rp'+H.row(Math.round(n));};
 H.sup=function(n){var m={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(n).split('').map(function(c){return m[c]||c;}).join('');};
 H.mn=function(n){return n<0?'−'+Math.abs(n):String(n);};
 H.dec=function(x){return String(Math.round(x*1000)/1000).replace('.',',');};
+H.num=function(x){return String(Math.round(x*1000)/1000);};
 H.lin=function(c,k){var s=(c===1?'':c===-1?'−':String(c).replace('-','−'))+'x';if(k>0)s+=' + '+k;else if(k<0)s+=' − '+Math.abs(k);return s;};
 H.mk=function(correct,cands){
   var out=[],seen={};
@@ -857,19 +873,28 @@ H.mk=function(correct,cands){
   add(correct);
   for(var i=0;i<(cands||[]).length && out.length<4;i++) add(cands[i]);
   var c=String(correct), guard=0, deltas=[1,-1,2,-2,3,-3,5,-5,10,-10];
-  while(out.length<4 && guard<12){
-    var m=c.match(/(−?\d+)(?!.*\d)/), alt=null;
+  while(out.length<4 && guard<40){
+    var m=c.match(/([−-]?)(\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)(?!.*\d)/);
+    var alt=null;
     if(m){
-      var num=parseInt(m[1].replace('−','-'),10);
+      var tok=m[2], isGroup=/^\d{1,3}(?:\.\d{3})+$/.test(tok);
+      var val=isGroup?parseInt(tok.replace(/\./g,''),10):(tok.indexOf(',')>=0?parseFloat(tok.replace(',','.')):parseFloat(tok));
+      var dec=tok.indexOf(',')>=0?tok.split(',')[1].length:(tok.indexOf('.')>=0&&!isGroup?tok.split('.')[1].length:0);
+      var base=Math.abs(val);
+      var step=dec?Math.pow(10,-dec):(base>=5000?1000:base>=1000?100:base>=100?10:1);
       var d=deltas[guard%10];
-      var rep=(num>=0 && num+d<0)?String(Math.abs(num+d)):String(num+d);
-      alt=c.replace(m[0], rep.replace('-','−'));
-      if(num<0 && num+d>0) alt=c.replace(m[0], String(num+d));
+      var nv=val+d*step;
+      if(val>=0 && nv<0) nv=val+Math.abs(d)*step;
+      var fmt;
+      if(dec) fmt=tok.indexOf(',')>=0?H.dec(nv):String(Math.round(nv*Math.pow(10,dec))/Math.pow(10,dec));
+      else fmt=Math.abs(nv)>=1000?H.row(Math.round(nv)):String(Math.round(nv));
+      if(nv<0) fmt='−'+String(fmt).replace('−','');
+      alt=c.slice(0,m.index)+fmt+c.slice(m.index+m[0].length);
     }
     if(alt===null) alt=c+' ?';
     add(alt); guard++;
   }
-  while(out.length<4) add(c+' ?');
+  while(out.length<4) add(c+' ?'+out.length);
   return out;
 };
 H.lcm=function(a,b){return a/H.gcd(a,b)*b;};
@@ -898,6 +923,9 @@ G('pecahanKurang',function(){
     benar:ans,
     bahas:'Samakan penyebut jadi '+den+': '+H.fr(a,b)+' = '+H.fr(a*d,den)+' dan '+H.fr(c,d)+' = '+H.fr(c*b,den)+'. '+H.fr(a*d,den)+' − '+H.fr(c*b,den)+' = '+H.fr(n,den)+' = '+ans+'.'};
 });
+function bacaFrac(s){ s=String(s).trim(); if(s.indexOf('frac')<0) return null; var m=s.match(/frac\{\s*(-?\d+)\s*\}\{\s*(\d+)\s*\}/); if(!m) return null; return [parseInt(m[1],10),parseInt(m[2],10)]; }
+function pec(x){ var g=H.gcd(x[0],x[1]); var a=x[0]/g, b=x[1]/g; return b===1?a:a+'/'+b; }
+
 G('pecahanKali',function(){
   var b=H.i(2,6), d=H.i(2,6), a=H.i(1,b-1), c=H.i(1,d-1);
   var ans=H.fr(a*c,b*d);
@@ -936,12 +964,12 @@ G('pecahanCampuran',function(){
   var g=H.gcd(n,den), ns=n/g, ds=den/g;
   var ans=ds===1?String(ns):(Math.floor(ns/ds)+'\\frac{'+(ns%ds)+'}{'+ds+'}');
   return {q:'Hitung '+m1+'\\frac{'+a+'}{'+b+'} + '+m2+'\\frac{'+c+'}{'+d+'}',
-    pilihan:H.mk(ans,[Math.floor(ns/ds)+1+'\\frac{'+(ns%ds)+'}{'+ds+'}', (m1+m2)+'\\frac{'+(a+c)+'}{'+(b+d)+'}', H.fr(n,den+1), (ns+1)+'/'+ds+''].map(function(x){return String(x);})),
+    pilihan:H.mk(ans,[H.fr(n,den+1),H.fr(ns+1,ds),H.fr(a+c,b+d),H.fr(ns,ds+1)]),
     benar:ans,
     bahas:'Ubah ke pecahan biasa: '+m1+' '+H.fr(a,b)+' = '+H.fr(m1*b+a,b)+' dan '+m2+' '+H.fr(c,d)+' = '+H.fr(m2*d+c,d)+'. Samakan penyebut: '+H.fr(n,den)+' = '+ans+'.'};
 });
 G('pecahanDariBilangan',function(){
-  var b=H.i(2,5), a=H.i(1,b-1), k=H.i(2,8);
+  var b=H.i(2,5), a=H.i(1,b-1), k=H.i(2,2*b);
   var N=k*a, x=k*b, ans=String(x);
   return {q:'Kalau '+H.fr(a,b)+' dari sebuah bilangan adalah '+N+', bilangan itu adalah…',
     pilihan:H.mk(ans,[String(N+b),String(N*a),String(N-Math.floor(N/b)),String(k)]),
@@ -961,15 +989,17 @@ G('persenNaikTurun',function(){
   var turun=p*p/100;
   return {q:'Harga naik '+p+'% lalu turun '+p+'%. Harga akhir dibanding harga awal…',
     pilihan:['Sama','Turun '+turun+'%','Naik '+turun+'%','Turun '+p+'%'],benar:'Turun '+turun+'%',
-    bahas:'Kalikan berurutan: '+(1+p/100)+' × '+(1-p/100)+' = '+H.dec(1-turun/100)+' → '+Math.round(100-turun)+'% dari harga awal, jadi turun '+turun+'%. Persen tidak bisa dijumlah langsung.'};
+    bahas:'Kalikan berurutan: '+H.dec(1+p/100)+' × '+H.dec(1-p/100)+' = '+H.dec(1-turun/100)+' → '+Math.round(100-turun)+'% dari harga awal, jadi turun '+turun+'%. Persen tidak bisa dijumlah langsung.'};
 });
 G('desimalKePecahan',function(){
   var list=[[1,8],[3,8],[5,8],[7,8],[1,5],[2,5],[3,5],[4,5],[1,4],[3,4],[1,20],[3,20],[7,20],[9,20]];
   var x=H.p(list), a=x[0], b=x[1];
-  var ans=H.fr(a,b), d=H.dec(a/b).replace('0,','0,');
+  var q=a/b, d=H.dec(q), ans=H.fr(a,b);
+  var den=1000, num=Math.round(q*1000);
+  if(Math.abs(q*100-Math.round(q*100))<1e-9){ den=100; num=Math.round(q*100); }
   return {q:'Bentuk pecahan paling sederhana dari '+d+' adalah…',
-    pilihan:H.mk(ans,[Math.round(a*100/b)+'/100',H.fr(a,b*10),H.fr(a+1,b),H.fr(a,b+2)]),benar:ans,
-    bahas:d+' = '+H.row(a*1000/b)+'/1000 (atau '+Math.round(a*10/b)+'/100). Dibagi faktor yang sama → '+ans+'.'};
+    pilihan:H.mk(ans,[num+'/'+den,H.fr(a,b*10),H.fr(a+1,b),H.fr(a,b+2)]),benar:ans,
+    bahas:d+' = '+num+'/'+den+' (belum disederhanakan). Bagi atas-bawah dengan FPB-nya → '+ans+'.'};
 });
 G('rasioTotal',function(){
   var a=H.i(2,5), b=H.i(3,7), k=H.i(4,12); if(a===b) b=b+1;
@@ -1001,13 +1031,14 @@ G('pangkatKoefisien',function(){
   var ans=Math.pow(k,n)+'x'+H.sup(n);
   return {q:'('+k+'x)'+H.sup(n)+' = …',
     pilihan:H.mk(ans,[(k*n)+'x'+H.sup(n),k+'x'+H.sup(n),Math.pow(k,n)+'x',Math.pow(k,n+1)+'x'+H.sup(n)]),benar:ans,
-    bahas:'Pangkat berlaku untuk angka dan huruf: '+k+(n===2?'²':'³')+' = '+Math.pow(k,n)+', x'+(n===2?'²':'³')+' = x'+H.sup(n)+'. Hasil: '+ans+'.'};
+    bahas:'Pangkat berlaku untuk angka dan huruf: '+k+H.sup(n)+' = '+Math.pow(k,n)+', x'+H.sup(n)+' = x'+H.sup(n)+'. Hasil: '+ans+'.'};
 });
 G('kpk',function(){
   var pr=H.p([[8,12],[6,8],[9,12],[4,10],[6,9],[10,15],[12,18],[15,20],[8,10],[14,21],[16,24]]);
   var a=pr[0], b=pr[1], ans=H.lcm(a,b);
-  return {q:'KPK dari '+a+' dan '+b+' adalah…',pilihan:H.mk(String(ans),[String(a*b),String(Math.round(ans/2)),String(ans+a),String(a+b)]),benar:String(ans),
-    bahas:'Faktorkan: '+a+' dan '+b+'. Ambil semua faktor prima dengan pangkat terbesar → KPK = '+ans+'.'};
+  var g=H.gcd(a,b), x=a/g, y=b/g;
+  return {q:'KPK dari '+a+' dan '+b+' adalah…',pilihan:H.mk(String(ans),[String(g),String(a*b),String(ans+a),String(a+b),String(Math.round(ans/2))]),benar:String(ans),
+    bahas:'Bagi bersama dulu: '+a+' = '+g+' × '+x+', '+b+' = '+g+' × '+y+'. KPK = '+g+' × '+x+' × '+y+' = '+ans+'. (FPB-nya '+g+'.)'};
 });
 G('kpkLonceng',function(){
   var pr=H.p([[15,20],[12,18],[10,15],[8,12],[6,8],[9,12]]);
@@ -1019,8 +1050,8 @@ G('kpkLonceng',function(){
 G('fpb',function(){
   var pr=H.p([[24,36],[18,27],[12,18],[20,30],[16,24],[36,48],[28,42],[24,40],[30,45],[16,20]]);
   var a=pr[0], b=pr[1], ans=H.gcd(a,b);
-  return {q:'FPB dari '+a+' dan '+b+' adalah…',pilihan:H.mk(String(ans),[String(H.lcm(a,b)),String(ans*2),String(Math.min(a,b)),String(ans/2>=1?ans/2:ans+1)]),benar:String(ans),
-    bahas:'Ambil faktor prima yang sama dengan pangkat terkecil dari '+a+' dan '+b+' → FPB = '+ans+'.'};
+  return {q:'FPB dari '+a+' dan '+b+' adalah…',pilihan:H.mk(String(ans),[String(H.lcm(a,b)),String(ans*2),String(Math.min(a,b)),String(ans%2===0?ans/2:ans+1)]),benar:String(ans),
+    bahas:'Cari bilangan pembagi bersama yang terbesar. '+a+' dan '+b+' sama-sama habis dibagi '+ans+' → FPB = '+ans+'.'};
 });
 G('akarSederhana',function(){
   var m=H.p([2,3,5,6,7,10,11,13]), k=H.i(2,6);
@@ -1052,11 +1083,10 @@ G('substitusiKuadrat',function(){
     bahas:'x² = ('+H.mn(v)+')² = '+v*v+' (negatif dikuadratkan jadi positif). Lalu '+a+' × '+v*v+' − '+c+' = '+ans+'.'};
 });
 G('substitusiDua',function(){
-  var a=H.i(2,5), b=-H.i(2,5);
-  var ans=a*a-a*b;
+  var a=H.i(2,5), b=-H.i(2,5);  var ans=a*a-a*b;
   return {q:'Jika a = '+a+' dan b = '+H.mn(b)+', nilai a² − ab = …',
     pilihan:H.mk(String(ans),[String(a*a+a*b),String(a*a-b),String(a-a*b),String(a*a)]),benar:String(ans),
-    bahas:'a² = '+a*a+'. ab = '+a+' × ('+H.mn(b)+') = '+a*b+'. Jadi '+a*a+' − ('+a*b+') = '+ans+'.'};
+    bahas:'a² = '+a*a+'. ab = '+a+' × ('+H.mn(b)+') = '+a*b+'. Jadi '+a*a+' − ('+H.mn(a*b)+') = '+ans+'.'};
 });
 G('distribusi',function(){
   var k=H.i(2,5), a=H.i(2,4), c=H.i(1,6), d=H.i(1,4);
@@ -1090,7 +1120,7 @@ G('persLinearC',function(){
 });
 G('nilaiXPlus',function(){
   var a=H.i(4,7), c=H.i(1,3), x=H.i(2,8), b=H.i(1,8), k=H.i(2,5), d=a*x+b-c*x;
-  return {q:'Jika '+a+'x + '+b+' = '+c+'x + '+d+', nilai x + '+k+' = …',pilihan:H.mk(String(x+k),[String(x),String(x+k+1),String(d-b+k)]),benar:String(x+k),
+  return {q:'Jika '+a+'x + '+b+' = '+c+'x + '+d+', nilai x + '+k+' = …',pilihan:H.mk(String(x+k),[String(x),String(x+k+1),String(Math.round((d-b)/(a-c))+k)]),benar:String(x+k),
     bahas:(a-c)+'x = '+(d-b)+' → x = '+x+'. Yang ditanya x + '+k+' = '+x+' + '+k+' = '+(x+k)+'. Jangan berhenti di x.'};
 });
 G('pertidaksamaanNeg',function(){
@@ -1105,7 +1135,8 @@ G('pertidaksamaanPos',function(){
 });
 G('terjemahKalimat',function(){
   var k=H.i(2,5), b=H.i(2,9), x=H.i(2,9), c=k*x-b;
-  return {q:k===2?'Dua kali suatu bilangan dikurangi '+b+' hasilnya '+c+'. Bilangan itu adalah…':H.p(['Tiga','Empat','Lima'])+' kali suatu bilangan dikurangi '+b+' hasilnya '+c+'. Bilangan itu adalah…',
+  var word={2:'Dua',3:'Tiga',4:'Empat',5:'Lima'}[k];
+  return {q:word+' kali suatu bilangan dikurangi '+b+' hasilnya '+c+'. Bilangan itu adalah…',
     pilihan:H.mk(String(x),[String(c+b),String(x+1),String(c-b>0?c-b:c),String(x*k)]),benar:String(x),
     bahas:'Terjemahkan: '+k+'x − '+b+' = '+c+' → '+k+'x = '+(c+b)+' → x = '+x+'.'};
 });
@@ -1138,7 +1169,7 @@ G('kuadratFaktor',function(){
   var b,c,roots;
   if(mode==='neg'){ b=r1+r2; c=r1*r2; roots=[-r1,-r2]; }
   else if(mode==='pos'){ b=-(r1+r2); c=r1*r2; roots=[r1,r2]; }
-  else { b=r2-r1; c=-r1*r2; roots=[-r1,r2]; }
+  else { b=r1-r2; c=-r1*r2; roots=[-r1,r2]; }
   var str=roots.slice().sort(function(a2,b2){return a2-b2;}).map(H.mn).join(' dan ');
   var flip=roots.map(function(v){return H.mn(-v);}).sort(function(a2,b2){return a2-b2;}).join(' dan ');
   return {q:'Akar-akar persamaan x² '+(b<0?'− '+Math.abs(b):'+ '+Math.abs(b))+'x '+(c<0?'− '+Math.abs(c):'+ '+Math.abs(c))+' = 0 adalah…',
@@ -1198,9 +1229,9 @@ G('fungsiKuadrat',function(){
     bahas:a+'('+x+'²) + '+b+'('+x+') = '+a+'×'+x*x+' + '+b*x+' = '+ans+'.'};
 });
 G('garisSumbuY',function(){
-  var m=H.i(2,5), c=H.i(-5,8);
+  var m=H.i(2,5), c=H.i(-5,8); if(c===0)c=1;
   return {q:'Garis y = '+m+'x '+(c<0?'− '+Math.abs(c):'+ '+c)+' memotong sumbu y di titik…',
-    pilihan:H.mk('(0, '+H.mn(c)+')',['('+H.mn(c)+', 0)','(0, '+m+')','('+m+', 0)']),benar:'(0, '+H.mn(c)+')',
+    pilihan:H.mk('(0, '+H.mn(c)+')',['('+H.mn(c)+', 0)','(0, '+m+')','('+m+', 0)',(c<0?'(0, '+(c-1)+')':'(0, '+(c+1)+')')]),benar:'(0, '+H.mn(c)+')',
     bahas:'Sumbu y artinya x = 0 → y = '+m+'(0) '+(c<0?'− '+Math.abs(c):'+ '+c)+' = '+H.mn(c)+'. Titiknya (0, '+H.mn(c)+').'};
 });
 G('tiketAnakDewasa',function(){
@@ -1238,9 +1269,9 @@ G('pythagoras',function(){
 });
 G('bangunDatar',function(){
   var t=H.p(['segitiga','trapesium','jajargenjang','persegi']), a=H.i(6,18), h=H.i(4,12);
-  if(t==='segitiga'){ var ans=H.dec(a*h/2); return {q:'Luas segitiga dengan alas '+a+' cm dan tinggi '+h+' cm adalah…',pilihan:H.mk(ans+' cm²',[a*h+' cm²',(a+h)+' cm²',(a*h/2+h)+' cm²',(a*h/2+3)+' cm²']),benar:ans+' cm²',bahas:'Luas = ½ × alas × tinggi = ½ × '+a+' × '+h+' = '+ans+' cm².'}; }
-  if(t==='trapesium'){ var b2=a+H.i(2,8); var L=(a+b2)*h/2; return {q:'Luas trapesium dengan sisi sejajar '+a+' cm dan '+b2+' cm, tinggi '+h+' cm adalah…',pilihan:H.mk(L+' cm²',[(a+b2)*h+' cm²',(a+b2+h)+' cm²',(a*b2)+' cm²',(L+h)+' cm²']),benar:L+' cm²',bahas:'Luas = ½ × ('+a+' + '+b2+') × '+h+' = ½ × '+(a+b2)+' × '+h+' = '+L+' cm².'}; }
-  if(t==='jajargenjang'){ var L2=a*h; return {q:'Jajar genjang dengan alas '+a+' cm dan tinggi '+h+' cm. Luasnya…',pilihan:H.mk(L2+' cm²',[(L2/2)+' cm²',((a+h)*2)+' cm²',(L2+h)+' cm²']),benar:L2+' cm²',bahas:'Luas jajar genjang = alas × tinggi = '+a+' × '+h+' = '+L2+' cm² (tidak dibagi 2).'}; }
+  if(t==='segitiga'){ var ans=H.dec(a*h/2); return {q:'Luas segitiga dengan alas '+a+' cm dan tinggi '+h+' cm adalah…',pilihan:H.mk(ans+' cm²',[a*h+' cm²',(a+h)+' cm²',H.dec(a*h/2+h)+' cm²',H.dec(a*h/2+3)+' cm²']),benar:ans+' cm²',bahas:'Luas = ½ × alas × tinggi = ½ × '+a+' × '+h+' = '+ans+' cm².'}; }
+  if(t==='trapesium'){ var b2=a+H.i(2,8); var L=(a+b2)*h/2; return {q:'Luas trapesium dengan sisi sejajar '+a+' cm dan '+b2+' cm, tinggi '+h+' cm adalah…',pilihan:H.mk(H.dec(L)+' cm²',[(a+b2)*h+' cm²',(a+b2+h)+' cm²',(a*b2)+' cm²',H.dec(L+h)+' cm²']),benar:H.dec(L)+' cm²',bahas:'Luas = ½ × ('+a+' + '+b2+') × '+h+' = ½ × '+(a+b2)+' × '+h+' = '+H.dec(L)+' cm².'}; }
+  if(t==='jajargenjang'){ var L2=a*h; return {q:'Jajar genjang dengan alas '+a+' cm dan tinggi '+h+' cm. Luasnya…',pilihan:H.mk(L2+' cm²',[H.dec(L2/2)+' cm²',((a+h)*2)+' cm²',(L2+h)+' cm²']),benar:L2+' cm²',bahas:'Luas jajar genjang = alas × tinggi = '+a+' × '+h+' = '+L2+' cm² (tidak dibagi 2).'}; }
   var p=a, l=h, K=2*(p+l);
   return {q:'Persegi panjang kelilingnya '+K+' cm dan panjangnya '+p+' cm. Luasnya…',pilihan:H.mk((p*l)+' cm²',[(K+p)+' cm²',(p*(l-1))+' cm²',(2*p+l)+' cm²']),benar:(p*l)+' cm²',bahas:'K = 2(p + l) → '+K+' = 2('+p+' + l) → l = '+l+'. Luas = '+p+' × '+l+' = '+(p*l)+' cm².'};
 });
@@ -1255,7 +1286,7 @@ G('sudutGarisLurus',function(){
 G('sebangun',function(){
   var a=H.i(3,8), k=H.p([1.5,2,2.5,3]), b=a*k, c=H.i(5,15), d=c*k;
   if(Math.round(b)!==b||Math.round(d)!==d) return GEN['sebangun']();
-  return {q:'Dua segitiga sebangun. Sisi A '+a+' cm bersesuaian dengan sisi B '+b+' cm. Kalau ada sisi A lain '+c+' cm, sisi B yang bersesuaian adalah…',pilihan:H.mk(d+' cm',[(c+a)+' cm',(d+c)+' cm',(c-a)+' cm']),benar:d+' cm',bahas:'Perbandingan A : B = '+a+' : '+b+' = 1 : '+k+'. Jadi '+c+' : x = 1 : '+k+' → x = '+c+' × '+k+' = '+d+' cm.'};
+  return {q:'Dua segitiga sebangun. Sisi A '+a+' cm bersesuaian dengan sisi B '+b+' cm. Kalau ada sisi A lain '+c+' cm, sisi B yang bersesuaian adalah…',pilihan:H.mk(d+' cm',[(c+b)+' cm',(d+c)+' cm',(c+a)+' cm']),benar:d+' cm',bahas:'Perbandingan A : B = '+a+' : '+b+' = 1 : '+H.dec(k)+'. Jadi '+c+' : x = 1 : '+H.dec(k)+' → x = '+c+' × '+H.dec(k)+' = '+d+' cm.'};
 });
 G('segitigaSikuSamaKaki',function(){
   var s=H.i(3,10);
@@ -1276,7 +1307,7 @@ G('juring',function(){
   var s=H.p([45,90,120,180]), r=H.p([7,14]);
   var L=s/360*22/7*r*r;
   var pen=22/7*r*r;
-  return {q:'Luas juring sudut '+s+'° pada lingkaran jari-jari '+r+' cm (π = 22/7) adalah…',pilihan:H.mk(Math.round(L)+' cm²',[pen+' cm²',(Math.round(L*2))+' cm²',(Math.round(L/2))+' cm²']),benar:Math.round(L)+' cm²',bahas:s+'/360 = '+(s/360)+'. Luas lingkaran = 22/7 × '+r+'² = '+pen+'. Juring = '+(s/360)+' × '+pen+' = '+Math.round(L)+' cm².'};
+  return {q:'Luas juring sudut '+s+'° pada lingkaran jari-jari '+r+' cm (π = 22/7) kira-kira…',pilihan:H.mk(Math.round(L)+' cm²',[pen+' cm²',(Math.round(L*2))+' cm²',(Math.round(L/2))+' cm²']),benar:Math.round(L)+' cm²',bahas:s+'/360 = '+H.dec(s/360)+'. Luas lingkaran = 22/7 × '+r+'² = '+pen+'. Juring = '+H.dec(s/360)+' × '+pen+' ≈ '+Math.round(L)+' cm².'};
 });
 G('kubus',function(){
   var s=H.i(3,12);
@@ -1314,10 +1345,10 @@ G('titikTengah',function(){
 
 /* ---------- STATISTIKA & PELUANG ---------- */
 G('meanData',function(){
-  var n=5, m=H.i(5,15), v=[]; var s=0;
+  var n=5, m=H.i(12,20), v=[]; var s=0;
   for(var i=0;i<n-1;i++){ var x=m+H.i(-3,3); v.push(x); s+=x; }
   v.push(m*n-s);
-  var arr=H.p([0,0,0,1])?v:v;
+  var arr=v;
   var ans=String(m);
   return {q:'Mean dari data '+arr.join(', ')+' adalah…',pilihan:H.mk(ans,[String(m*n),String(m+1),String(arr.reduce(function(a,b){return a+b;},0))]),benar:ans,
     bahas:'Jumlah = '+arr.reduce(function(a,b){return a+b;},0)+', banyak data = 5 → mean = '+(m*5)+' ÷ 5 = '+m+'.'};
@@ -1328,7 +1359,7 @@ G('medianData',function(){
   while(v.length<n){ var x=H.i(3,20); if(v.indexOf(x)<0) v.push(x); }
   v.sort(function(a,b){return a-b;});
   var ans= odd?String(v[2]):String((v[1]+v[2])/2).replace('.',',');
-  return {q:'Median dari data '+v.slice().sort(function(){return Math.random()-0.5;}).join(', ')+' adalah…',pilihan:H.mk(ans,[odd?String(v[1]):String(v[1]),odd?String(v[3]):String(v[2]),String(v[v.length-1])]),benar:ans,
+  return {q:'Median dari data '+v.slice().sort(function(){return Math.random()-0.5;}).join(', ')+' adalah…',pilihan:H.mk(ans,[odd?String(v[1]):String(v[1]),odd?String(v[3]):String(v[3]),String(v[v.length-1])]),benar:ans,
     bahas:'Urutkan: '+v.join(', ')+'. '+(odd?'Ganjil → ambil tengah: '+ans:'Genap → rata-rata dua tengah: ('+v[1]+' + '+v[2]+') ÷ 2 = '+ans)+'.'};
 });
 G('dataTambahan',function(){
@@ -1449,9 +1480,9 @@ G('diskonPajak',function(){
 G('persenKenaikan',function(){
   var a=H.p([40,50,60,80,120,150,200]), p=H.p([10,20,25,50,100,5]);
   var b=a+a*p/100, ans=p+'%';
-  return {q:'Nilai naik dari '+a+' menjadi '+b+'. Persentase kenaikannya…',
-    pilihan:H.mk(ans,[Math.round((b-a)/b*100)+'%',(b-a)+'%',(p+5)+'%']),benar:ans,
-    bahas:'Naik '+(b-a)+', dibagi nilai AWAL ('+a+'): '+(b-a)+'/'+a+' = '+H.dec((b-a)/a)+' = '+p+'%. Pembaginya nilai awal, bukan '+b+'.'};
+  return {q:'Nilai naik dari '+a+' menjadi '+H.dec(b)+'. Persentase kenaikannya…',
+    pilihan:H.mk(ans,[Math.round((b-a)/b*100)+'%',H.dec(b-a)+'%',(p+5)+'%']),benar:ans,
+    bahas:'Naik '+H.dec(b-a)+', dibagi nilai AWAL ('+a+'): '+H.dec(b-a)+'/'+a+' = '+H.dec((b-a)/a)+' = '+p+'%. Pembaginya nilai awal, bukan '+H.dec(b)+'.'};
 });
 G('bungaBerbunga',function(){
   var P=H.p([1000000,2000000,500000]), r=H.p([4,5,10]), n=2;
@@ -1516,7 +1547,7 @@ G('lajuBensin',function(){
   var ans=Math.round(l*dist/100*10)/10;
   return {q:'Kendaraan menghabiskan '+l+' liter bensin untuk 100 km. Untuk '+dist+' km, bensin yang dibutuhkan…',
     pilihan:H.mk(H.dec(ans)+' liter',[H.dec(l*dist/10)+' liter',H.dec(ans+2)+' liter',H.dec(ans-2)+' liter']),benar:H.dec(ans)+' liter',
-    bahas:l+' liter per 100 km → '+dist+' km itu '+(dist/100)+' kali 100 km → '+l+' × '+(dist/100)+' = '+H.dec(ans)+' liter.'};
+    bahas:l+' liter per 100 km → '+dist+' km itu '+H.dec(dist/100)+' kali 100 km → '+l+' × '+H.dec(dist/100)+' = '+H.dec(ans)+' liter.'};
 });
 G('duaBilangan',function(){
   var k=H.i(2,5), m=H.i(2,9), S=m*(k+1);
@@ -1526,9 +1557,9 @@ G('duaBilangan',function(){
 });
 G('selisihUang',function(){
   var B=H.i(8,25)*1000, d=H.p([2000,3000,5000,7000]), T=2*B+d;
-  return {q:'Uang Misal '+H.rp(d)+' lebih banyak dari uang Budi. Jumlah uang mereka '+H.rp(T)+'. Uang Budi…',
+  return {q:'Uang Andi '+H.rp(d)+' lebih banyak dari uang Budi. Jumlah uang mereka '+H.rp(T)+'. Uang Budi…',
     pilihan:H.mk(H.rp(B),[H.rp(B+d),H.rp(T-B),H.rp(Math.round(T/2))]),benar:H.rp(B),
-    bahas:'Budi = x, Misal = x + '+H.row(d)+' → 2x + '+H.row(d)+' = '+H.row(T)+' → x = '+H.rp(B)+'.'};
+    bahas:'Budi = x, Andi = x + '+H.row(d)+' → 2x + '+H.row(d)+' = '+H.row(T)+' → x = '+H.rp(B)+'.'};
 });
 G('kaliKurang',function(){
   var k=H.p([2,3,4,5]), b=H.i(2,9), x=H.i(3,9), c=k*x-b;
@@ -1559,7 +1590,7 @@ G('campuranKadar',function(){
 G('kelilingPPselisih',function(){
   var l=H.i(4,12), d=H.i(2,8), K=2*(l+l+d);
   return {q:'Keliling persegi panjang '+K+' cm. Panjangnya '+d+' cm lebih dari lebarnya. Lebar persegi panjang itu…',
-    pilihan:H.mk(l+' cm',[(l+d)+' cm',(l+1)+' cm',(K/4)+' cm']),benar:l+' cm',
+    pilihan:H.mk(l+' cm',[(l+d)+' cm',(l+1)+' cm',H.dec(K/4)+' cm']),benar:l+' cm',
     bahas:'Lebar x, panjang x + '+d+'. 2(x + x + '+d+') = '+K+' → 4x + '+(2*d)+' = '+K+' → x = '+l+' (panjang '+(l+d)+').'};
 });
 G('biayaLinearCariN',function(){
@@ -1585,7 +1616,7 @@ G('tabelXy',function(){
     bahas:'Setiap x naik 2, y naik '+(2*a)+' → y naik '+a+' per 1 x. y = '+(b?'':'')+y0+' + '+a+'x → '+y0+' + '+a+' × 10 = '+ans+'.'};
 });
 G('kuotaSisa',function(){
-  var T=H.p([60,80,100,120,150]), d=H.p([3,4,5,6,8]), n=H.i(6,15);
+  var T=H.p([60,80,100,120,150]), d=H.p([3,4,5,6,8]), n=H.i(4,Math.floor(T/d));
   var ans=T-d*n;
   return {q:'Kuota '+T+' GB, terpakai '+d+' GB per hari. Sisa kuota setelah '+n+' hari…',
     pilihan:H.mk(ans+' GB',[(T-d*Math.round(n/2))+' GB',(ans+d)+' GB',(T-n)+' GB']),benar:ans+' GB',
@@ -1614,20 +1645,22 @@ G('persenSiswa',function(){
 G('kenaikanPersenTabel',function(){
   var f=H.p([80,90,100,120,150,200]), p=H.p([10,20,25,50,60]), m=f+f*p/100;
   var m2=m+10, m3=m-10;
-  return {q:'Penjualan: Januari '+f+', Februari '+m+', Maret '+m2+', April '+m3+'. Persentase kenaikan dari Januari ke Februari…',
-    pilihan:H.mk(p+'%',[Math.round((m-f)/m*100)+'%',(m-f)+'%',(p+10)+'%']),benar:p+'%',
-    bahas:'Naik '+(m-f)+', dibagi nilai AWAL (Januari = '+f+'): '+(m-f)+'/'+f+' = '+H.dec((m-f)/f)+' = '+p+'%.'};
+  return {q:'Penjualan: Januari '+f+', Februari '+H.dec(m)+', Maret '+H.dec(m2)+', April '+H.dec(m3)+'. Persentase kenaikan dari Januari ke Februari…',
+    pilihan:H.mk(p+'%',[Math.round((m-f)/m*100)+'%',H.dec(m-f)+'%',(p+10)+'%']),benar:p+'%',
+    bahas:'Naik '+H.dec(m-f)+', dibagi nilai AWAL (Januari = '+f+'): '+H.dec(m-f)+'/'+f+' = '+H.dec((m-f)/f)+' = '+p+'%.'};
 });
 G('sudutLingkaran',function(){
-  var N=H.p([180,240,300,360,720]), s=H.p([45,60,72,90,120,135]);
-  while(N*s%360!==0){ N=N+120; if(N>2000) break; }
-  var ans=N*s/360;
+  var N,s,ans;
+  do {
+    N=H.p([180,240,300,360,720]); s=H.p([45,60,72,90,120,135]);
+    ans=N*s/360;
+  } while(Math.round(ans)!==ans);
   return {q:'Ada '+N+' siswa. Pada diagram lingkaran, sektor A bersudut '+s+'°. Banyak siswa di A…',
     pilihan:H.mk(String(ans),[String(Math.round(N/4)),String(ans+N/10),String(N-s)]),benar:String(ans),
     bahas:s+'° ÷ 360° = '+H.dec(s/360)+'. '+H.dec(s/360)+' × '+N+' = '+ans+' siswa.'};
 });
 G('rataHilang',function(){
-  var m=H.i(30,70), n=5, v=[], s=0;
+  var m=H.i(40,70), n=5, v=[], s=0;
   for(var i=0;i<4;i++){ var x=m+H.i(-8,8); v.push(x); s+=x; }
   var last=m*n-s;
   return {q:'Rata-rata penjualan '+n+' hari adalah '+m+'. Empat hari pertama: '+v.join(', ')+'. Penjualan hari kelima…',
@@ -1643,7 +1676,7 @@ G('kaliLipat',function(){
     bahas:'"Berapa kali" = bagi: '+H.row(b)+' ÷ '+H.row(a)+' = '+H.dec(k)+' kali. (Kalau ditanya selisih: '+H.row(b-a)+' ton.)'};
 });
 G('sisaPersen',function(){
-  var N=H.p([200,250,300,360,400,500]), p1=H.p([35,40,45,50]), p2=H.p([25,30,35]);
+  var N=H.p([200,300,360,400,500]), p1=H.p([35,40,45,50]), p2=H.p([25,30,35]);
   var rest=100-p1-p2, ans=N*rest/100;
   if(rest<10){p1=40;p2=30;rest=30;ans=N*3/10;}
   return {q:'Dari '+N+' siswa: '+p1+'% suka basket, '+p2+'% sepak bola, sisanya voli. Banyak siswa yang suka voli…',
@@ -1660,7 +1693,7 @@ G('perkiraanProporsi',function(){
 G('peluangBola',function(){
   var r=H.i(3,9), b=H.i(2,8);
   var tot=r+b, p=r/tot*100;
-  if(Math.round(p*10)!==p*10) return GEN['peluangBola']();
+  if(Math.round(p)!==p) return GEN['peluangBola']();
   var ans=Math.round(p)+'%';
   return {q:'Kantong berisi '+r+' bola merah dan '+b+' bola biru. Peluang terambil bola merah…',
     pilihan:H.mk(ans,[Math.round(100-p)+'%',Math.round(p/2)+'%',r+'%']),benar:ans,
@@ -1688,8 +1721,8 @@ G('skalaJarakKm',function(){
   var S=H.p([100000,200000,250000,500000]), c=H.p([2,3,4,5,6]);
   var ans=c*S/100000;
   return {q:'Peta berskala 1 : '+H.row(S)+', jarak gambar '+c+' cm. Jarak sebenarnya…',
-    pilihan:H.mk(ans+' km',[(ans*10)+' km',H.dec(ans/10)+' km',ans+' m']),benar:ans+' km',
-    bahas:c+' × '+H.row(S)+' = '+H.row(c*S)+' cm = '+ans+' km. (1 km = 100.000 cm.)'};
+    pilihan:H.mk(H.dec(ans)+' km',[(H.dec(ans*10))+' km',H.dec(ans/10)+' km',H.dec(ans)+' m']),benar:H.dec(ans)+' km',
+    bahas:c+' × '+H.row(S)+' = '+H.row(c*S)+' cm = '+H.dec(ans)+' km. (1 km = 100.000 cm.)'};
 });
 G('skalaPetaCm',function(){
   var S=H.p([100000,200000,250000,500000]), km=H.p([3,4,5,6,8,10,12,15]);
@@ -1726,7 +1759,7 @@ G('volumeLiter',function(){
   var p=H.i(2,6), l=H.i(2,5), t=H.p([0.5,1,1.5,2,3]);
   var V=p*l*t;
   return {q:'Bak berukuran '+p+' m × '+l+' m × '+H.dec(t)+' m. Volumenya dalam liter…',
-    pilihan:H.mk(H.row(V*1000)+' liter',[H.row(V*100)+' liter',H.row(V*10)+' liter',H.row(V)+' liter']),benar:H.row(V*1000)+' liter',
+    pilihan:H.mk(H.row(V*1000)+' liter',[H.row(V*100)+' liter',H.row(V*10)+' liter',H.dec(V)+' liter']),benar:H.row(V*1000)+' liter',
     bahas:'Volume = '+p+' × '+l+' × '+H.dec(t)+' = '+H.dec(V)+' m³. 1 m³ = 1.000 liter → '+H.row(V*1000)+' liter.'};
 });
 G('kebutuhanCat',function(){
@@ -1821,11 +1854,11 @@ G('barisanGeom',function(){
 G('jumlahArit',function(){
   var a=H.i(1,8), b=H.i(2,6), n=H.p([5,6,8,10]), ans=Math.round(n*(2*a+(n-1)*b)/2);
   return {q:'Jumlah '+n+' suku pertama barisan '+a+', '+(a+b)+', '+(a+2*b)+', … adalah…',pilihan:H.mk(String(ans),[String(a+(n-1)*b),String(ans*2),String(ans+b)]),benar:String(ans),
-    bahas:'Sn = n/2 × (2a + (n−1)b) = '+n+'/2 × ('+(2*a)+' + '+(n-1)+'×'+b+') = '+(n/2)+' × '+(2*a+(n-1)*b)+' = '+ans+'.'};
+    bahas:'Sn = n/2 × (2a + (n−1)b) = '+n+'/2 × ('+(2*a)+' + '+(n-1)+'×'+b+') = '+H.dec(n/2)+' × '+(2*a+(n-1)*b)+' = '+ans+'.'};
 });
 G('jumlahGeom',function(){
   var a=H.p([2,3]), r=H.p([2,3]), n=H.i(4,6), ans=a*(Math.pow(r,n)-1)/(r-1);
-  return {q:'Jumlah '+n+' suku pertama barisan '+a+', '+(a*r)+', '+(a*r*r)+', … adalah…',pilihan:H.mk(String(ans),[String(a*Math.pow(r,n)),String(ans/(r-1)),String(a*r*(n-1))]),benar:String(ans),
+  return {q:'Jumlah '+n+' suku pertama barisan '+a+', '+(a*r)+', '+(a*r*r)+', … adalah…',pilihan:H.mk(String(ans),[String(a*Math.pow(r,n)),H.dec(ans/(r-1)),String(a*r*(n-1))]),benar:String(ans),
     bahas:'Sn = a(rⁿ − 1)/(r − 1) = '+a+'('+r+H.sup(n)+' − 1)/'+(r-1)+' = '+ans+'.'};
 });
 H.data7=function(){ var v=[]; while(v.length<7){ var x=H.i(2,40); if(v.indexOf(x)<0) v.push(x); } return v.sort(function(p,q){return p-q;}); };
@@ -2011,7 +2044,7 @@ PROSEDUR['pm-data-2']={nama:'Peluang & prediksi dari data',kapan:'Kalau ada "per
           return s +
             T(236, 106, '25%', 't-acc') +
             T(236, 132, '25 dari 100 kotak') +
-            T(236, 156, '= 1 dari 4 bagian');
+            T(236, 162, '= 1 dari 4 bagian');
         })())
     },
 
@@ -2033,10 +2066,10 @@ PROSEDUR['pm-data-2']={nama:'Peluang & prediksi dari data',kapan:'Kalau ada "per
     'pk-alj-5': {
       setelah: 0, ket: 'Grafik y = 2x − 3. Dari satu titik ke titik berikutnya: naik 2 satuan, geser kanan 1 satuan.',
       svg: svg('Grafik y = 2x - 3 dengan kemiringan 2',
-        T(20, 26, 'naik 2, geser kanan 1 · m = 2', 't-acc') +
+        T(20, 24, 'naik 2, geser kanan 1 · m = 2', 't-acc') +
         '<path d="M48 120 H450" class="ln"/>' +
         '<path d="M150 196 V42" class="ln"/>' +
-        T(458, 124, 'x', '', 'start') + T(142, 46, 'y', '', 'end') +
+        T(458, 124, 'x', '', 'start') + T(142, 50, 'y', '', 'end') +
         '<path d="M105 185 L330 55" class="ln-ink"/>' +
         dot(150, 159, 5, 'dot-amb') + T(162, 180, 'c = −3') +
         '<path d="M262 94 H307 M307 94 V68" class="ln" stroke-dasharray="4 4"/>' +
@@ -2133,7 +2166,7 @@ PROSEDUR['pm-data-2']={nama:'Peluang & prediksi dari data',kapan:'Kalau ada "per
         '<path d="M140 110 H200 M200 104 L208 110 L200 116" class="ln-ink"/>' +
         '<path d="M340 110 H280 M280 104 L272 110 L280 116" class="ln-ink"/>' +
         T(240, 170, 'bertemu: W = 180 ÷ (40 + 50) = 2 jam', 't-acc', 'middle') +
-        T(240, 192, 'kecepatan dijumlah karena saling mendekat', '', 'middle'))
+        T(240, 198, 'kecepatan dijumlah karena saling mendekat', '', 'middle'))
     }
   };
 })();
@@ -2189,7 +2222,24 @@ function materialize(qid){
   if(opts.indexOf(bt)<0 || opts.length<2){ opts=(o.pilihan||[]).slice(); }
   return {qid:qid,q:o.q,pilihan:opts,benar:opts.indexOf(bt),bt:bt,bahas:o.bahas};
 }
+function tanya(s,k){ return !!s && k>=0 && k<(s.pilihan||[]).length; }
 var app=document.getElementById('app'); var L=null,U=null,R=null,C=null,D=null;
+var FOKUS=null;
+function mintaFokus(sel){ FOKUS=sel; }
+function pasangFokus(){
+  if(!FOKUS) return;
+  var sel=FOKUS; FOKUS=null;
+  var el=app.querySelector(sel);
+  if(!el) return;
+  el.setAttribute('tabindex','-1');
+  try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); }
+}
+function kabar(t){ var el=document.getElementById('live'); if(!el) return; el.textContent=''; clearTimeout(kabar._t); kabar._t=setTimeout(function(){ el.textContent=t; },30); }
+function lewatiKeKonten(){
+  if(!app) return;
+  app.focus();
+  if(app.scrollIntoView) app.scrollIntoView({block:'start'});
+}
 
 function go(x){ var h='#/'+x; if(location.hash===h){router();} else location.hash=h; }
 function tandaiHari(){
@@ -2227,7 +2277,9 @@ function setNav(v){
   var map={pelajaran:'home','':'home',drill:'drill',prosedur:'prosedur',cek:'prosedur',review:'review',log:'log',panduan:'panduan',uji:'home'};
   var aktif=map[v]||'home';
   document.querySelectorAll('[data-nav]').forEach(function(el){
-    el.classList.toggle('on',el.getAttribute('data-nav')===aktif);
+    var on=el.getAttribute('data-nav')===aktif;
+    el.classList.toggle('on',on);
+    if(on) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');
   });
 }
 function refresh(){
@@ -2313,7 +2365,7 @@ function viewHome(){
            '<span class="go">'+(st.selesai?'ulangi':'buka')+'</span></button>';
       });
       h+='</div>';
-      if(done===m.pelajaran.length){
+      if(done===m.pelajaran.length && m.grup!=='PANDUAN'){
         h+='<div class="foot"><button class="btn ghost sm" onclick="go(\'uji/'+m.id+'\')">Uji topik: 10 soal campuran'+(uj?' · terbaik '+uj.skor+'%':'')+'</button></div>';
       }
       h+='</section>';
@@ -2327,14 +2379,16 @@ function openLesson(id){
   var les=LESSONS.filter(function(x){return x.id===id;})[0];
   if(!les){go('');return;}
   L={les:les,ptr:0,ans:{},first:{},rev:{},mat:{}};
-  tandaiHari(); refresh(); renderLesson(false);
+  mintaFokus('#step-0'); refresh(); renderLesson(false);
 }
-function revStep(i){ L.rev[i]=(L.rev[i]||0)+1; renderLesson(true); }
+function revStep(i){ L.rev[i]=(L.rev[i]||0)+1; mintaFokus(L.rev[i]<L.les.langkah[i].langkah.length?'#step-'+i+' .btn':'#step-'+i+' .jawab'); renderLesson(true); }
 function pick(k){
   if(!L) return; var i=L.ptr, st=L.les.langkah[i]; if(!st||(st.t!=='cek'&&st.t!=='soal')) return;
   if(L.ans[i]&&L.ans[i].ok) return;
   if(!L.mat[i]) L.mat[i]=materialize(st.qid);
-  var m=L.mat[i], ok=(k===m.benar);
+  var m=L.mat[i]; if(!tanya(m,k)) return;
+  var ok=(k===m.benar);
+  tandaiHari();
   if(L.first[i]===undefined) L.first[i]=ok;
   L.ans[i]={k:k,ok:ok};
   if(!ok){
@@ -2344,21 +2398,24 @@ function pick(k){
     e.jawab=k; e.tgl=Date.now(); e.due=Date.now()+DAY; e.fase=0; e.ulang=(e.ulang||0)+1;
     S.log[st.qid]=e; save(); refresh();
   }
+  kabar(ok?'Jawaban benar.':'Belum tepat. Coba lagi.');
+  mintaFokus('.fb');
   renderLesson(true);
 }
 function stepNext(){
   if(!L) return;
   L.ptr++;
   if(L.ptr>=L.les.langkah.length){ openProsedur(L.les,true); return; }
+  mintaFokus('#step-'+L.ptr);
   renderLesson(true);
 }
 function stepHTML(i){
   var st=L.les.langkah[i], a=L.ans[i], h='';
-  if(st.t==='p') return '<div class="step s-p"><p>'+fmt(st.isi)+'</p></div>';
-  if(st.t==='box') return '<div class="step box"><div class="bt">'+(st.judul||'Catatan')+'</div>'+fmt(st.isi)+'</div>';
+  if(st.t==='p') return '<div class="step s-p" id="step-'+i+'" tabindex="-1"><p>'+fmt(st.isi)+'</p></div>';
+  if(st.t==='box') return '<div class="step box" id="step-'+i+'" tabindex="-1"><div class="bt">'+(st.judul||'Catatan')+'</div>'+fmt(st.isi)+'</div>';
   if(st.t==='contoh'){
     var n=L.rev[i]||0;
-    h+='<div class="step contoh"><div class="bt">Contoh'+(st.judul?' · '+st.judul:'')+'</div><div class="q">'+fmt(st.soal)+'</div><ol class="rng">';
+    h+='<div class="step contoh" id="step-'+i+'" tabindex="-1"><div class="bt">Contoh'+(st.judul?' · '+st.judul:'')+'</div><div class="q">'+fmt(st.soal)+'</div><ol class="rng">';
     for(var j=0;j<n;j++) h+='<li>'+fmt(st.langkah[j])+'</li>';
     h+='</ol>';
     if(n<st.langkah.length) h+='<button class="btn ghost sm" onclick="revStep('+i+')">Lihat langkah '+(n+1)+' dari '+st.langkah.length+'</button>';
@@ -2366,7 +2423,7 @@ function stepHTML(i){
     return h+'</div>';
   }
   var m=L.mat[i]; if(!m){ m=materialize(st.qid); L.mat[i]=m; }
-  h+='<div class="step qcard" id="step-'+i+'"><div class="qtools"><span class="tag '+(st.t==='cek'?'cek':'soal')+'">'+(st.t==='cek'?'Cek paham':'Latihan')+'</span></div><div class="q">'+fmt(m.q)+'</div><div class="opts">';
+  h+='<div class="step qcard" id="step-'+i+'" tabindex="-1"><div class="qtools"><span class="tag '+(st.t==='cek'?'cek':'soal')+'">'+(st.t==='cek'?'Cek paham':'Latihan')+'</span></div><div class="q">'+fmt(m.q)+'</div><div class="opts">';
   m.pilihan.forEach(function(o,k){
     var cls='opt';
     if(a){ if(k===m.benar) cls+=' ok'; else if(k===a.k) cls+=' no'; }
@@ -2385,7 +2442,7 @@ function gambarHTML(f){
 }
 function stepBack(){
   if(!L||L.ptr<=0) return;
-  L.ptr--; renderLesson(false);
+  L.ptr--; mintaFokus('#step-'+L.ptr); renderLesson(false);
 }
 function renderLesson(scroll){
   var les=L.les;
@@ -2413,6 +2470,7 @@ function renderLesson(scroll){
        (isQ?'<span class="kbdhint">Tekan 1–4 untuk memilih · Enter untuk lanjut</span>':'')+'</div>';
   }
   app.innerHTML=h;
+  pasangFokus();
   if(scroll) window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
   else window.scrollTo(0,0);
   refresh();
@@ -2446,7 +2504,8 @@ function finishLesson(){
   }
   h+='</div>';
   if(Object.keys(S.log).length) h+='<p class="muted">Yang tadi salah sudah masuk <a href="#/log">Log Salah</a>. Jangan dihapus sampai lu bisa kerjain lagi tanpa lihat.</p>';
-  app.innerHTML=h; window.scrollTo(0,0); refresh();
+  mintaFokus('.hero');
+  app.innerHTML=h; pasangFokus(); window.scrollTo(0,0); refresh();
 }
 
 /* ---------------- UJI TOPIK ---------------- */
@@ -2455,21 +2514,27 @@ function openUji(mid){
   var m=window.MODUL.filter(function(x){return x.id===mid;})[0]; if(!m){go('');return;}
   var pool=[];
   m.pelajaran.forEach(function(pl){ pl.langkah.forEach(function(st){ if(st.t==='cek'||st.t==='soal') pool.push(st.qid); }); });
-  var qids=shuffle(pool.slice()).slice(0,Math.min(10,pool.length));
-  U={m:m,qs:qids.map(function(q){return materialize(q);}),i:0,benar:0,chosen:null,log:[]};
-  tandaiHari(); renderUji();
+  var nq=Math.min(10,pool.length);
+  if(!nq){ go(''); return; }
+  var qids=shuffle(pool.slice()).slice(0,nq);
+  U={m:m,qs:qids.map(function(q){return materialize(q);}),i:0,benar:0,chosen:null,target:Math.ceil(nq*0.8),log:[]};
+  mintaFokus('.step.qcard'); renderUji();
 }
 function ujiPick(k){
   if(!U||U.chosen!==null) return;
-  var it=U.qs[U.i]; U.chosen=k; var ok=(k===it.benar);
+  var it=U.qs[U.i]; if(!tanya(it,k)) return;
+  U.chosen=k; var ok=(k===it.benar);
+  tandaiHari();
   if(ok) U.benar++; U.log.push({qid:it.qid,k:k,ok:ok});
   if(!ok){ var qm=QMAP[it.qid]||{}; var e=S.log[it.qid]||{qid:it.qid,tgl:0,fase:0,ulang:0};
     e.qid=it.qid; e.q=it.q; e.pilihan=it.pilihan; e.benar=it.benar; e.bahas=it.bahas;
     e.judul=qm.judul||''; e.modul=U.m.nama;
     e.jawab=k; e.tgl=Date.now(); e.due=Date.now()+DAY; e.fase=0; e.ulang=(e.ulang||0)+1; S.log[it.qid]=e; save(); }
+  kabar(ok?'Jawaban benar.':'Jawaban belum tepat.');
+  mintaFokus('.fb');
   renderUji();
 }
-function ujiNext(){ if(!U||U.chosen===null) return; U.i++; U.chosen=null; renderUji(); }
+function ujiNext(){ if(!U||U.chosen===null) return; U.i++; U.chosen=null; mintaFokus(U.i<U.qs.length?'.step.qcard':'.hero'); renderUji(); }
 function renderUji(){
   var m=U.m;
   if(U.i>=U.qs.length){
@@ -2477,10 +2542,10 @@ function renderUji(){
     var prev=S.uji[m.id];
     if(!prev||skor>prev.skor){ S.uji[m.id]={skor:skor,tgl:Date.now()}; save(); }
     var h='<div class="crumb">Uji topik · '+m.grup+' · '+m.nama+'</div><div class="hero"><span class="eyebrow">Hasil</span><div class="score-lbl">'+m.nama+'</div><div class="bigres">'+skor+'%</div><div class="hero-meta">'+U.benar+' benar dari '+U.qs.length+' soal</div>';
-    if(U.benar>=8) h+='<p style="position:relative;z-index:1"><b>Lulus (target 8/10).</b> Topik ini sudah layak ditinggal — rawat lewat Review.</p>';
+    if(U.benar>=U.target) h+='<p style="position:relative;z-index:1"><b>Lulus (target '+U.target+'/'+U.qs.length+').</b> Topik ini sudah layak ditinggal — rawat lewat Review.</p>';
     else h+='<p style="position:relative;z-index:1"><b>Belum lulus.</b> Ulang pelajaran di topik ini yang belum hijau, lalu uji lagi. Ingat: yang salah sudah otomatis masuk Log Salah.</p>';
     h+='<div class="foot"><button class="btn" onclick="go(\'\')">Beranda</button><button class="btn ghost" onclick="openUji(\''+m.id+'\')">Uji ulang</button></div></div>';
-    app.innerHTML=h; window.scrollTo(0,0); refresh(); return;
+    app.innerHTML=h; pasangFokus(); window.scrollTo(0,0); refresh(); return;
   }
   var it=U.qs[U.i], k=U.chosen;
   var pct=Math.round(100*(U.i+1)/U.qs.length);
@@ -2494,7 +2559,7 @@ function renderUji(){
   });
   h+='</div>';
   if(k!==null) h+='<div class="fb '+(k===it.benar?'ok':'no')+'"><b>'+(k===it.benar?'Benar.':'Belum tepat.')+'</b> '+fmt(it.bahas)+'</div><div class="foot"><button class="btn" data-advance="next" onclick="ujiNext()">'+(U.i+1<U.qs.length?'Soal berikutnya →':'Lihat hasil →')+'</button></div>';
-  app.innerHTML=h+'</div>'; window.scrollTo(0,0); refresh();
+  app.innerHTML=h+'</div>'; pasangFokus(); window.scrollTo(0,0); refresh();
 }
 
 /* ---------------- REVIEW ---------------- */
@@ -2507,23 +2572,27 @@ function freshItem(e){
   if(!o){ var bt2=e.pilihan[e.benar]; var o2=shuffle(e.pilihan.slice()); o={qid:e.qid,q:e.q,pilihan:o2,benar:o2.indexOf(bt2),bahas:e.bahas}; }
   return o;
 }
-function openReview(){ R={list:dueList(),i:0,chosen:null,ok:null,item:null}; renderReview(); }
+function openReview(){ R={list:dueList(),i:0,chosen:null,ok:null,item:null}; mintaFokus(R.list.length?'.step.qcard':'.hero'); renderReview(); }
 function revPick(k){
   if(!R||R.chosen!==null) return;
-  var e=R.list[R.i], it=R.item; R.chosen=k; var ok=(k===it.benar); R.ok=ok;
+  var e=R.list[R.i], it=R.item; if(!tanya(it,k)) return;
+  R.chosen=k; var ok=(k===it.benar); R.ok=ok;
+  tandaiHari();
   e.q=it.q; e.pilihan=it.pilihan; e.benar=it.benar; e.bahas=it.bahas;
   if(ok){
     e.fase=Math.min((e.fase||0)+1,5);
     var iv=[1,3,7,14,30][Math.min(e.fase,4)];
     e.due=Date.now()+iv*DAY; e.lastOk=Date.now();
   } else { e.fase=0; e.due=Date.now()+DAY; e.jawab=k; e.ulang=(e.ulang||0)+1; }
-  S.log[e.qid]=e; save(); refresh(); renderReview();
+  S.log[e.qid]=e; save(); refresh();
+  kabar(ok?'Jawaban benar.':'Jawaban belum tepat.');
+  mintaFokus('.fb'); renderReview();
 }
-function revNext(){ if(!R||R.chosen===null) return; R.i++; R.chosen=null; R.ok=null; R.item=null; if(R.i>=R.list.length){R.i=R.list.length;} renderReview(); }
+function revNext(){ if(!R||R.chosen===null) return; R.i++; R.chosen=null; R.ok=null; R.item=null; if(R.i>=R.list.length){R.i=R.list.length;} mintaFokus(R.i<R.list.length?'.step.qcard':'.hero'); renderReview(); }
 function renderReview(){
   if(R.i>=R.list.length){
-    app.innerHTML='<div class="crumb">Review</div><div class="hero"><span class="eyebrow">Beres</span><h1 class="hero-title">Tidak ada yang jatuh tempo</h1><p class="hero-meta" style="max-width:48ch">Kembali besok — soal yang lu benar hari ini akan muncul lagi 3 hari lagi. Jangan buka soal baru kalau masih ada yang bisa diulang.</p><div class="foot"><button class="btn" onclick="go(\'\')">Beranda</button></div></div>';
-    window.scrollTo(0,0); return;
+    app.innerHTML='<div class="crumb">Review</div><div class="hero"><span class="eyebrow">Beres</span><h1 class="hero-title">Tidak ada yang jatuh tempo</h1><p class="hero-meta" style="max-width:48ch">Kembali besok — yang tadi benar dijadwalkan lagi lebih panjang, yang salah muncul lagi besok. Jangan buka soal baru kalau masih ada yang bisa diulang.</p><div class="foot"><button class="btn" onclick="go(\'\')">Beranda</button></div></div>';
+    pasangFokus(); window.scrollTo(0,0); return;
   }
   var e=R.list[R.i];
   if(!R.item) R.item=freshItem(e);
@@ -2539,7 +2608,7 @@ function renderReview(){
   });
   h+='</div>';
   if(k!==null) h+='<div class="fb '+(R.ok?'ok':'no')+'"><b>'+(R.ok?'Benar.':'Belum tepat.')+'</b> '+fmt(it.bahas)+'</div><div class="foot"><button class="btn" data-advance="next" onclick="revNext()">'+(R.i+1<R.list.length?'Berikutnya →':'Selesai →')+'</button></div>';
-  app.innerHTML=h+'</div>'; window.scrollTo(0,0);
+  app.innerHTML=h+'</div>'; pasangFokus(); window.scrollTo(0,0);
 }
 
 /* ---------------- LOG SALAH ---------------- */
@@ -2567,7 +2636,7 @@ function hapusLog(qid){ delete S.log[qid]; save(); viewLog(); }
 /* ---------------- PANDUAN ---------------- */
 function viewPanduan(){
   app.innerHTML='<div class="crumb">Panduan</div><h1>Cara pakai media ini</h1>'+
-  '<div class="prose"><p class="lede">Lu nggak perlu tahu cara belajar. Tinggal ikuti urutan di beranda. Aturannya cuma lima:</p>'+
+  '<div class="prose"><p class="lede">Lu nggak perlu tahu cara belajar. Tinggal ikuti urutan di beranda. Aturannya cuma delapan:</p>'+
   '<ol><li><b>Satu pelajaran per sesi (30–40 menit).</b> Buka, baca dari atas, jawab tiap pertanyaan, klik Lanjut. Jangan loncat ke bawah.</li>'+
   '<li><b>Semua pertanyaan harus benar untuk lanjut.</b> Kalau salah, baca penjelasannya, coba lagi. Itu memang jalannya.</li>'+
   '<li><b>Lulus = 80% percobaan pertama.</b> Kalau di bawah itu, ulangi pelajarannya besok. Jangan lanjut ke pelajaran berikutnya.</li>'+
@@ -2590,18 +2659,26 @@ function openProsedur(lesId, dariPelajaran){
   if(!pr){ if(dariPelajaran) finishLesson(); else go('prosedur'); return; }
   var idx=pr.langkah.map(function(_,i){return i;});
   PR={les:les,pr:pr,pool:shuffle(idx),order:[],wrongChip:null,pesan:'',ok:false,dari:!!dariPelajaran};
-  renderProsedur();
+  mintaFokus('h1'); renderProsedur();
 }
 function prPick(i){
   if(!PR||PR.ok||PR.order.indexOf(i)>=0) return;
   if(i===PR.order.length){
     PR.order.push(i); PR.pesan=''; PR.wrongChip=null;
-    if(PR.order.length===PR.pr.langkah.length){ PR.ok=true; S.pros[PR.les.id]=true; save(); refresh(); }
+    if(PR.order.length===PR.pr.langkah.length){
+      PR.ok=true; S.pros[PR.les.id]=true; save(); refresh();
+      tandaiHari(); kabar('Urutan benar.');
+      mintaFokus('.sukses');
+    } else {
+      mintaFokus('.chips .chip:not([disabled])');
+    }
     renderProsedur();
   } else {
     PR.wrongChip=i; PR.pesan='Langkah ke-'+(PR.order.length+1)+' belum tepat. Tanya diri sendiri: langkah mana yang paling awal dikerjakan?';
+    kabar('Langkah belum tepat.');
+    mintaFokus('#chip-'+i);
     renderProsedur();
-    setTimeout(function(){ if(PR&&PR.wrongChip===i){ PR.wrongChip=null; renderProsedur(); } },1300);
+    setTimeout(function(){ if(PR&&PR.wrongChip===i){ PR.wrongChip=null; mintaFokus('#chip-'+i); renderProsedur(); } },1300);
   }
 }
 function renderProsedur(){
@@ -2615,7 +2692,7 @@ function renderProsedur(){
   PR.pool.forEach(function(i){
     var used=PR.order.indexOf(i)>=0;
     var cls='chip'+(used?' used':'')+(PR.wrongChip===i?' bad':'');
-    h+='<button class="'+cls+'"'+(used||PR.ok?' disabled':'')+' onclick="prPick('+i+')">'+fmt(pr.langkah[i])+'</button>';
+    h+='<button class="'+cls+'" id="chip-'+i+'"'+(used||PR.ok?' disabled':'')+' onclick="prPick('+i+')">'+fmt(pr.langkah[i])+'</button>';
   });
   h+='</div><div class="pmeta" style="margin-top:18px"><span>Urutan lu</span></div><ol class="ord">';
   PR.order.forEach(function(i){ h+='<li>'+fmt(pr.langkah[i])+'</li>'; });
@@ -2623,12 +2700,12 @@ function renderProsedur(){
   h+='</ol>';
   if(PR.pesan&&!PR.ok) h+='<div class="fb no">'+PR.pesan+'</div>';
   if(PR.ok){
-    h+='<div class="step box" style="border-left-color:var(--green);background:var(--greenbg);margin-top:18px"><div class="bt" style="color:var(--green)">Urutannya benar — ini yang harus dihafal</div><ol class="ord solved">';
+    h+='<div class="step box sukses" style="border-left-color:var(--green);background:var(--greenbg);margin-top:18px"><div class="bt" style="color:var(--green)">Urutannya benar — ini yang harus dihafal</div><ol class="ord solved">';
     pr.langkah.forEach(function(s){ h+='<li>'+fmt(s)+'</li>'; });
     h+='</ol><div style="margin-top:8px"><b>Jebakan:</b> '+fmt(pr.jebakan)+'</div></div>';
     h+=PR.dari?'<div class="foot"><button class="btn" onclick="finishLesson()">Lanjut ke hasil →</button></div>':'<div class="foot"><button class="btn" onclick="go(\'prosedur\')">Kembali ke daftar prosedur</button></div>';
   }
-  app.innerHTML=h; window.scrollTo(0,PR.ok?document.body.scrollHeight:0); refresh();
+  app.innerHTML=h; pasangFokus(); window.scrollTo(0,PR.ok?document.body.scrollHeight:0); refresh();
 }
 function viewProsedur(){
   var total=0, done=0, h='<div class="crumb">Latihan aktif</div><h1>Prosedur</h1><p class="lede">Urutan langkah tiap topik — ini yang bikin lu bisa ngerjain soal yang angkanya beda-beda. Klik untuk menyusun ulang urutannya dari ingatan.</p>';
@@ -2658,10 +2735,10 @@ function openCek(id){
   var pool=[]; les.langkah.forEach(function(st){ if(st.t==='cek'||st.t==='soal') pool.push(st.qid); });
   var qids=shuffle(pool.slice()).slice(0,Math.min(3,pool.length));
   C={les:les,qs:qids.map(function(q){return materialize(q);}),i:0,benar:0,chosen:null};
-  tandaiHari(); renderCek();
+  mintaFokus('.step.qcard'); renderCek();
 }
-function cekPick(k){ if(!C||C.chosen!==null) return; var it=C.qs[C.i]; C.chosen=k; if(k===it.benar) C.benar++; renderCek(); }
-function cekNext(){ if(!C||C.chosen===null) return; C.i++; C.chosen=null; renderCek(); }
+function cekPick(k){ if(!C||C.chosen!==null) return; var it=C.qs[C.i]; if(!tanya(it,k)) return; C.chosen=k; if(k===it.benar) C.benar++; tandaiHari(); kabar(k===it.benar?'Jawaban benar.':'Jawaban belum tepat.'); mintaFokus('.fb'); renderCek(); }
+function cekNext(){ if(!C||C.chosen===null) return; C.i++; C.chosen=null; mintaFokus(C.i<C.qs.length?'.step.qcard':'.hero'); renderCek(); }
 function renderCek(){
   var les=C.les;
   if(C.i>=C.qs.length){
@@ -2672,7 +2749,7 @@ function renderCek(){
     if(lulus) h+='<p style="position:relative;z-index:1">Prosedur ini masih nempel. Pengecekan berikutnya '+INTERVAL[Math.min(k.fase,INTERVAL.length-1)]+' hari lagi, angka baru.</p>';
     else h+='<p style="position:relative;z-index:1">Berarti prosedur ini mulai lupa — normal. Ulangi pelajarannya dan susun ulang kartu prosedurnya, nanti dicek lagi besok.</p>';
     h+='<div class="foot">'+(lulus?'':'<button class="btn" onclick="go(\'pelajaran/'+les.id+'\')">Ulangi pelajaran</button>')+'<button class="btn'+(lulus?'':' ghost')+'" onclick="go(\'\')">Beranda</button></div></div>';
-    app.innerHTML=h; window.scrollTo(0,0); refresh(); return;
+    app.innerHTML=h; pasangFokus(); window.scrollTo(0,0); refresh(); return;
   }
   var it=C.qs[C.i], k2=C.chosen;
   var pct=Math.round(100*(C.i+1)/C.qs.length);
@@ -2684,7 +2761,7 @@ function renderCek(){
     h+='<button class="'+cls+'" data-l="'+String.fromCharCode(65+j)+'"'+(k2!==null?' disabled':'')+' onclick="cekPick('+j+')">'+fmt(o)+'</button>'; });
   h+='</div>';
   if(k2!==null) h+='<div class="fb '+(k2===it.benar?'ok':'no')+'"><b>'+(k2===it.benar?'Benar.':'Belum tepat.')+'</b> '+fmt(it.bahas)+'</div><div class="foot"><button class="btn" data-advance="next" onclick="cekNext()">'+(C.i+1<C.qs.length?'Berikutnya →':'Lihat hasil →')+'</button></div>';
-  app.innerHTML=h+'</div>'; window.scrollTo(0,0); refresh();
+  app.innerHTML=h+'</div>'; pasangFokus(); window.scrollTo(0,0); refresh();
 }
 
 /* ---------------- DRILL ---------------- */
@@ -2727,7 +2804,7 @@ function viewDrillPicker(target){
   app.innerHTML=h; window.scrollTo(0,0);
 }
 function startDrill(target, n){
-  var p=drillPool(target); if(!p) return;
+  var p=drillPool(target); if(!p||!p.qids||!p.qids.length) return;
   var bag=[], qs=[];
   for(var i=0;i<n;i++){
     if(!bag.length) bag=shuffle(p.qids.slice());
@@ -2735,18 +2812,21 @@ function startDrill(target, n){
     qs.push(materialize(qid));
   }
   D={judul:p.judul, sub:p.sub, target:target, n:n, qs:qs, i:0, benar:0, chosen:null, t0:Date.now(), qT:Date.now(), ms:0};
-  tandaiHari(); renderDrill();
+  mintaFokus('.step.qcard'); renderDrill();
 }
 function drillPick(k){
   if(!D||D.chosen!==null) return;
-  var it=D.qs[D.i]; D.chosen=k; D.ms+=Date.now()-D.qT;
+  var it=D.qs[D.i]; if(!tanya(it,k)) return;
+  D.chosen=k; D.ms+=Date.now()-D.qT;
+  tandaiHari();
   if(k===it.benar) D.benar++;
   else { var qm=QMAP[it.qid]||{}; var e=S.log[it.qid]||{qid:it.qid,tgl:0,fase:0,ulang:0};
     e.qid=it.qid; e.q=it.q; e.pilihan=it.pilihan; e.benar=it.benar; e.bahas=it.bahas; e.judul=qm.judul||D.judul; e.modul=D.sub;
     e.jawab=k; e.tgl=Date.now(); e.due=Date.now()+DAY; e.fase=0; e.ulang=(e.ulang||0)+1; S.log[it.qid]=e; save(); }
-  renderDrill();
+  kabar(k===it.benar?'Jawaban benar.':'Jawaban belum tepat.');
+  mintaFokus('.fb'); renderDrill();
 }
-function drillNext(){ if(!D||D.chosen===null) return; D.i++; D.chosen=null; D.qT=Date.now(); renderDrill(); }
+function drillNext(){ if(!D||D.chosen===null) return; D.i++; D.chosen=null; D.qT=Date.now(); mintaFokus(D.i<D.n?'.step.qcard':'.hero'); renderDrill(); }
 function mmss(ms){ var s=Math.round(ms/1000), m=Math.floor(s/60); s=s%60; return m+':'+(s<10?'0':'')+s; }
 function renderDrill(){
   if(D.i>=D.n){
@@ -2757,7 +2837,7 @@ function renderDrill(){
     if(skor>=80) h+='<p style="position:relative;z-index:1"><b>Bagus.</b> '+D.benar+' dari '+D.n+' benar.</p>';
     else h+='<p style="position:relative;z-index:1"><b>Belum.</b> Yang salah sudah masuk Log Salah → nanti muncul di Review dengan angka baru. Ulangi pelajarannya kalau masih di bawah 60%.</p>';
     h+='<div class="foot"><button class="btn" onclick="startDrill(\''+D.target+'\','+D.n+')">Drill lagi (soal baru)</button><button class="btn ghost" onclick="go(\'drill\')">Ganti target</button><button class="btn ghost" onclick="go(\'\')">Beranda</button></div></div>';
-    app.innerHTML=h; window.scrollTo(0,0); refresh(); return;
+    app.innerHTML=h; pasangFokus(); window.scrollTo(0,0); refresh(); return;
   }
   var it=D.qs[D.i], k=D.chosen;
   var pct=Math.round(100*(D.i+1)/D.n);
@@ -2769,7 +2849,7 @@ function renderDrill(){
     h+='<button class="'+cls+'" data-l="'+String.fromCharCode(65+j)+'"'+(k!==null?' disabled':'')+' onclick="drillPick('+j+')">'+fmt(o)+'</button>'; });
   h+='</div>';
   if(k!==null) h+='<div class="fb '+(k===it.benar?'ok':'no')+'"><b>'+(k===it.benar?'Benar.':'Belum tepat.')+'</b> '+fmt(it.bahas)+'</div><div class="foot"><button class="btn" data-advance="next" onclick="drillNext()">'+(D.i+1<D.n?'Soal berikutnya →':'Lihat hasil →')+'</button></div>';
-  app.innerHTML=h+'</div>'; window.scrollTo(0,0); refresh();
+  app.innerHTML=h+'</div>'; pasangFokus(); window.scrollTo(0,0); refresh();
 }
 
 
@@ -2816,9 +2896,8 @@ document.addEventListener('keydown',function(ev){
   var el=ev.target;
   if(el&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
   var k=ev.key;
-  if(k==='Enter'||k===' '){
-    var btn=el&&el.closest?el.closest('button'):null;
-    if(btn&&!btn.classList.contains('opt')) return;
+  if(k==='Enter'){
+    if(el&&el.closest&&el.closest('button,a')) return;
     ev.preventDefault(); lanjut(); return;
   }
   var idx=-1, c=k.toLowerCase();
@@ -2828,12 +2907,13 @@ document.addEventListener('keydown',function(ev){
 });
 
 /* ---------------- ROUTER ---------------- */
+var BOOT=true;
 function router(){
   var h=location.hash.replace(/^#\/?/,'');
   var parts=h.split('/');
   var v=parts[0], a=parts[1];
-  VIEW=v;
-  L=null; U=null; R=null;
+  VIEW=v; FOKUS=null;
+  L=null; U=null; R=null; C=null; D=null;
   if(v==='pelajaran'&&a) openLesson(a);
   else if(v==='uji'&&a) openUji(a);
   else if(v==='drill'){ if(a) viewDrillPicker(a); else viewDrill(); }
@@ -2845,6 +2925,15 @@ function router(){
   else viewHome();
   setNav(v);
   refresh();
+  if(!BOOT){
+    setTimeout(function(){
+      var ae=document.activeElement;
+      if(!ae||ae===document.body){
+        try{ app.focus({preventScroll:true}); }catch(e){ app.focus(); }
+      }
+    },0);
+  }
+  BOOT=false;
 }
 window.addEventListener('hashchange',router);
 router();

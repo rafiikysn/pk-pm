@@ -17,9 +17,9 @@ G('diskonPajak',function(){
 G('persenKenaikan',function(){
   var a=H.p([40,50,60,80,120,150,200]), p=H.p([10,20,25,50,100,5]);
   var b=a+a*p/100, ans=p+'%';
-  return {q:'Nilai naik dari '+a+' menjadi '+b+'. Persentase kenaikannya…',
-    pilihan:H.mk(ans,[Math.round((b-a)/b*100)+'%',(b-a)+'%',(p+5)+'%']),benar:ans,
-    bahas:'Naik '+(b-a)+', dibagi nilai AWAL ('+a+'): '+(b-a)+'/'+a+' = '+H.dec((b-a)/a)+' = '+p+'%. Pembaginya nilai awal, bukan '+b+'.'};
+  return {q:'Nilai naik dari '+a+' menjadi '+H.dec(b)+'. Persentase kenaikannya…',
+    pilihan:H.mk(ans,[Math.round((b-a)/b*100)+'%',H.dec(b-a)+'%',(p+5)+'%']),benar:ans,
+    bahas:'Naik '+H.dec(b-a)+', dibagi nilai AWAL ('+a+'): '+H.dec(b-a)+'/'+a+' = '+H.dec((b-a)/a)+' = '+p+'%. Pembaginya nilai awal, bukan '+H.dec(b)+'.'};
 });
 G('bungaBerbunga',function(){
   var P=H.p([1000000,2000000,500000]), r=H.p([4,5,10]), n=2;
@@ -84,7 +84,7 @@ G('lajuBensin',function(){
   var ans=Math.round(l*dist/100*10)/10;
   return {q:'Kendaraan menghabiskan '+l+' liter bensin untuk 100 km. Untuk '+dist+' km, bensin yang dibutuhkan…',
     pilihan:H.mk(H.dec(ans)+' liter',[H.dec(l*dist/10)+' liter',H.dec(ans+2)+' liter',H.dec(ans-2)+' liter']),benar:H.dec(ans)+' liter',
-    bahas:l+' liter per 100 km → '+dist+' km itu '+(dist/100)+' kali 100 km → '+l+' × '+(dist/100)+' = '+H.dec(ans)+' liter.'};
+    bahas:l+' liter per 100 km → '+dist+' km itu '+H.dec(dist/100)+' kali 100 km → '+l+' × '+H.dec(dist/100)+' = '+H.dec(ans)+' liter.'};
 });
 G('duaBilangan',function(){
   var k=H.i(2,5), m=H.i(2,9), S=m*(k+1);
@@ -94,9 +94,9 @@ G('duaBilangan',function(){
 });
 G('selisihUang',function(){
   var B=H.i(8,25)*1000, d=H.p([2000,3000,5000,7000]), T=2*B+d;
-  return {q:'Uang Misal '+H.rp(d)+' lebih banyak dari uang Budi. Jumlah uang mereka '+H.rp(T)+'. Uang Budi…',
+  return {q:'Uang Andi '+H.rp(d)+' lebih banyak dari uang Budi. Jumlah uang mereka '+H.rp(T)+'. Uang Budi…',
     pilihan:H.mk(H.rp(B),[H.rp(B+d),H.rp(T-B),H.rp(Math.round(T/2))]),benar:H.rp(B),
-    bahas:'Budi = x, Misal = x + '+H.row(d)+' → 2x + '+H.row(d)+' = '+H.row(T)+' → x = '+H.rp(B)+'.'};
+    bahas:'Budi = x, Andi = x + '+H.row(d)+' → 2x + '+H.row(d)+' = '+H.row(T)+' → x = '+H.rp(B)+'.'};
 });
 G('kaliKurang',function(){
   var k=H.p([2,3,4,5]), b=H.i(2,9), x=H.i(3,9), c=k*x-b;
@@ -127,7 +127,7 @@ G('campuranKadar',function(){
 G('kelilingPPselisih',function(){
   var l=H.i(4,12), d=H.i(2,8), K=2*(l+l+d);
   return {q:'Keliling persegi panjang '+K+' cm. Panjangnya '+d+' cm lebih dari lebarnya. Lebar persegi panjang itu…',
-    pilihan:H.mk(l+' cm',[(l+d)+' cm',(l+1)+' cm',(K/4)+' cm']),benar:l+' cm',
+    pilihan:H.mk(l+' cm',[(l+d)+' cm',(l+1)+' cm',H.dec(K/4)+' cm']),benar:l+' cm',
     bahas:'Lebar x, panjang x + '+d+'. 2(x + x + '+d+') = '+K+' → 4x + '+(2*d)+' = '+K+' → x = '+l+' (panjang '+(l+d)+').'};
 });
 G('biayaLinearCariN',function(){
@@ -153,7 +153,7 @@ G('tabelXy',function(){
     bahas:'Setiap x naik 2, y naik '+(2*a)+' → y naik '+a+' per 1 x. y = '+(b?'':'')+y0+' + '+a+'x → '+y0+' + '+a+' × 10 = '+ans+'.'};
 });
 G('kuotaSisa',function(){
-  var T=H.p([60,80,100,120,150]), d=H.p([3,4,5,6,8]), n=H.i(6,15);
+  var T=H.p([60,80,100,120,150]), d=H.p([3,4,5,6,8]), n=H.i(4,Math.floor(T/d));
   var ans=T-d*n;
   return {q:'Kuota '+T+' GB, terpakai '+d+' GB per hari. Sisa kuota setelah '+n+' hari…',
     pilihan:H.mk(ans+' GB',[(T-d*Math.round(n/2))+' GB',(ans+d)+' GB',(T-n)+' GB']),benar:ans+' GB',
@@ -182,20 +182,22 @@ G('persenSiswa',function(){
 G('kenaikanPersenTabel',function(){
   var f=H.p([80,90,100,120,150,200]), p=H.p([10,20,25,50,60]), m=f+f*p/100;
   var m2=m+10, m3=m-10;
-  return {q:'Penjualan: Januari '+f+', Februari '+m+', Maret '+m2+', April '+m3+'. Persentase kenaikan dari Januari ke Februari…',
-    pilihan:H.mk(p+'%',[Math.round((m-f)/m*100)+'%',(m-f)+'%',(p+10)+'%']),benar:p+'%',
-    bahas:'Naik '+(m-f)+', dibagi nilai AWAL (Januari = '+f+'): '+(m-f)+'/'+f+' = '+H.dec((m-f)/f)+' = '+p+'%.'};
+  return {q:'Penjualan: Januari '+f+', Februari '+H.dec(m)+', Maret '+H.dec(m2)+', April '+H.dec(m3)+'. Persentase kenaikan dari Januari ke Februari…',
+    pilihan:H.mk(p+'%',[Math.round((m-f)/m*100)+'%',H.dec(m-f)+'%',(p+10)+'%']),benar:p+'%',
+    bahas:'Naik '+H.dec(m-f)+', dibagi nilai AWAL (Januari = '+f+'): '+H.dec(m-f)+'/'+f+' = '+H.dec((m-f)/f)+' = '+p+'%.'};
 });
 G('sudutLingkaran',function(){
-  var N=H.p([180,240,300,360,720]), s=H.p([45,60,72,90,120,135]);
-  while(N*s%360!==0){ N=N+120; if(N>2000) break; }
-  var ans=N*s/360;
+  var N,s,ans;
+  do {
+    N=H.p([180,240,300,360,720]); s=H.p([45,60,72,90,120,135]);
+    ans=N*s/360;
+  } while(Math.round(ans)!==ans);
   return {q:'Ada '+N+' siswa. Pada diagram lingkaran, sektor A bersudut '+s+'°. Banyak siswa di A…',
     pilihan:H.mk(String(ans),[String(Math.round(N/4)),String(ans+N/10),String(N-s)]),benar:String(ans),
     bahas:s+'° ÷ 360° = '+H.dec(s/360)+'. '+H.dec(s/360)+' × '+N+' = '+ans+' siswa.'};
 });
 G('rataHilang',function(){
-  var m=H.i(30,70), n=5, v=[], s=0;
+  var m=H.i(40,70), n=5, v=[], s=0;
   for(var i=0;i<4;i++){ var x=m+H.i(-8,8); v.push(x); s+=x; }
   var last=m*n-s;
   return {q:'Rata-rata penjualan '+n+' hari adalah '+m+'. Empat hari pertama: '+v.join(', ')+'. Penjualan hari kelima…',
@@ -211,7 +213,7 @@ G('kaliLipat',function(){
     bahas:'"Berapa kali" = bagi: '+H.row(b)+' ÷ '+H.row(a)+' = '+H.dec(k)+' kali. (Kalau ditanya selisih: '+H.row(b-a)+' ton.)'};
 });
 G('sisaPersen',function(){
-  var N=H.p([200,250,300,360,400,500]), p1=H.p([35,40,45,50]), p2=H.p([25,30,35]);
+  var N=H.p([200,300,360,400,500]), p1=H.p([35,40,45,50]), p2=H.p([25,30,35]);
   var rest=100-p1-p2, ans=N*rest/100;
   if(rest<10){p1=40;p2=30;rest=30;ans=N*3/10;}
   return {q:'Dari '+N+' siswa: '+p1+'% suka basket, '+p2+'% sepak bola, sisanya voli. Banyak siswa yang suka voli…',
@@ -228,7 +230,7 @@ G('perkiraanProporsi',function(){
 G('peluangBola',function(){
   var r=H.i(3,9), b=H.i(2,8);
   var tot=r+b, p=r/tot*100;
-  if(Math.round(p*10)!==p*10) return GEN['peluangBola']();
+  if(Math.round(p)!==p) return GEN['peluangBola']();
   var ans=Math.round(p)+'%';
   return {q:'Kantong berisi '+r+' bola merah dan '+b+' bola biru. Peluang terambil bola merah…',
     pilihan:H.mk(ans,[Math.round(100-p)+'%',Math.round(p/2)+'%',r+'%']),benar:ans,
@@ -256,8 +258,8 @@ G('skalaJarakKm',function(){
   var S=H.p([100000,200000,250000,500000]), c=H.p([2,3,4,5,6]);
   var ans=c*S/100000;
   return {q:'Peta berskala 1 : '+H.row(S)+', jarak gambar '+c+' cm. Jarak sebenarnya…',
-    pilihan:H.mk(ans+' km',[(ans*10)+' km',H.dec(ans/10)+' km',ans+' m']),benar:ans+' km',
-    bahas:c+' × '+H.row(S)+' = '+H.row(c*S)+' cm = '+ans+' km. (1 km = 100.000 cm.)'};
+    pilihan:H.mk(H.dec(ans)+' km',[(H.dec(ans*10))+' km',H.dec(ans/10)+' km',H.dec(ans)+' m']),benar:H.dec(ans)+' km',
+    bahas:c+' × '+H.row(S)+' = '+H.row(c*S)+' cm = '+H.dec(ans)+' km. (1 km = 100.000 cm.)'};
 });
 G('skalaPetaCm',function(){
   var S=H.p([100000,200000,250000,500000]), km=H.p([3,4,5,6,8,10,12,15]);
@@ -294,7 +296,7 @@ G('volumeLiter',function(){
   var p=H.i(2,6), l=H.i(2,5), t=H.p([0.5,1,1.5,2,3]);
   var V=p*l*t;
   return {q:'Bak berukuran '+p+' m × '+l+' m × '+H.dec(t)+' m. Volumenya dalam liter…',
-    pilihan:H.mk(H.row(V*1000)+' liter',[H.row(V*100)+' liter',H.row(V*10)+' liter',H.row(V)+' liter']),benar:H.row(V*1000)+' liter',
+    pilihan:H.mk(H.row(V*1000)+' liter',[H.row(V*100)+' liter',H.row(V*10)+' liter',H.dec(V)+' liter']),benar:H.row(V*1000)+' liter',
     bahas:'Volume = '+p+' × '+l+' × '+H.dec(t)+' = '+H.dec(V)+' m³. 1 m³ = 1.000 liter → '+H.row(V*1000)+' liter.'};
 });
 G('kebutuhanCat',function(){

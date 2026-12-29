@@ -5,10 +5,11 @@ H.p=function(a){return a[Math.floor(Math.random()*a.length)];};
 H.gcd=function(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;};
 H.fr=function(a,b){if(b<0){a=-a;b=-b;}var sg=a<0?'−':'';a=Math.abs(a);var g=H.gcd(a,b);a/=g;b/=g;return sg+(b===1?String(a):'\\frac{'+a+'}{'+b+'}');};
 H.row=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
-H.rp=function(n){return 'Rp'+H.row(n);};
+H.rp=function(n){return 'Rp'+H.row(Math.round(n));};
 H.sup=function(n){var m={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(n).split('').map(function(c){return m[c]||c;}).join('');};
 H.mn=function(n){return n<0?'−'+Math.abs(n):String(n);};
 H.dec=function(x){return String(Math.round(x*1000)/1000).replace('.',',');};
+H.num=function(x){return String(Math.round(x*1000)/1000);};
 H.lin=function(c,k){var s=(c===1?'':c===-1?'−':String(c).replace('-','−'))+'x';if(k>0)s+=' + '+k;else if(k<0)s+=' − '+Math.abs(k);return s;};
 H.mk=function(correct,cands){
   var out=[],seen={};
@@ -16,19 +17,28 @@ H.mk=function(correct,cands){
   add(correct);
   for(var i=0;i<(cands||[]).length && out.length<4;i++) add(cands[i]);
   var c=String(correct), guard=0, deltas=[1,-1,2,-2,3,-3,5,-5,10,-10];
-  while(out.length<4 && guard<12){
-    var m=c.match(/(−?\d+)(?!.*\d)/), alt=null;
+  while(out.length<4 && guard<40){
+    var m=c.match(/([−-]?)(\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)(?!.*\d)/);
+    var alt=null;
     if(m){
-      var num=parseInt(m[1].replace('−','-'),10);
+      var tok=m[2], isGroup=/^\d{1,3}(?:\.\d{3})+$/.test(tok);
+      var val=isGroup?parseInt(tok.replace(/\./g,''),10):(tok.indexOf(',')>=0?parseFloat(tok.replace(',','.')):parseFloat(tok));
+      var dec=tok.indexOf(',')>=0?tok.split(',')[1].length:(tok.indexOf('.')>=0&&!isGroup?tok.split('.')[1].length:0);
+      var base=Math.abs(val);
+      var step=dec?Math.pow(10,-dec):(base>=5000?1000:base>=1000?100:base>=100?10:1);
       var d=deltas[guard%10];
-      var rep=(num>=0 && num+d<0)?String(Math.abs(num+d)):String(num+d);
-      alt=c.replace(m[0], rep.replace('-','−'));
-      if(num<0 && num+d>0) alt=c.replace(m[0], String(num+d));
+      var nv=val+d*step;
+      if(val>=0 && nv<0) nv=val+Math.abs(d)*step;
+      var fmt;
+      if(dec) fmt=tok.indexOf(',')>=0?H.dec(nv):String(Math.round(nv*Math.pow(10,dec))/Math.pow(10,dec));
+      else fmt=Math.abs(nv)>=1000?H.row(Math.round(nv)):String(Math.round(nv));
+      if(nv<0) fmt='−'+String(fmt).replace('−','');
+      alt=c.slice(0,m.index)+fmt+c.slice(m.index+m[0].length);
     }
     if(alt===null) alt=c+' ?';
     add(alt); guard++;
   }
-  while(out.length<4) add(c+' ?');
+  while(out.length<4) add(c+' ?'+out.length);
   return out;
 };
 H.lcm=function(a,b){return a/H.gcd(a,b)*b;};
@@ -57,6 +67,9 @@ G('pecahanKurang',function(){
     benar:ans,
     bahas:'Samakan penyebut jadi '+den+': '+H.fr(a,b)+' = '+H.fr(a*d,den)+' dan '+H.fr(c,d)+' = '+H.fr(c*b,den)+'. '+H.fr(a*d,den)+' − '+H.fr(c*b,den)+' = '+H.fr(n,den)+' = '+ans+'.'};
 });
+function bacaFrac(s){ s=String(s).trim(); if(s.indexOf('frac')<0) return null; var m=s.match(/frac\{\s*(-?\d+)\s*\}\{\s*(\d+)\s*\}/); if(!m) return null; return [parseInt(m[1],10),parseInt(m[2],10)]; }
+function pec(x){ var g=H.gcd(x[0],x[1]); var a=x[0]/g, b=x[1]/g; return b===1?a:a+'/'+b; }
+
 G('pecahanKali',function(){
   var b=H.i(2,6), d=H.i(2,6), a=H.i(1,b-1), c=H.i(1,d-1);
   var ans=H.fr(a*c,b*d);
@@ -95,12 +108,12 @@ G('pecahanCampuran',function(){
   var g=H.gcd(n,den), ns=n/g, ds=den/g;
   var ans=ds===1?String(ns):(Math.floor(ns/ds)+'\\frac{'+(ns%ds)+'}{'+ds+'}');
   return {q:'Hitung '+m1+'\\frac{'+a+'}{'+b+'} + '+m2+'\\frac{'+c+'}{'+d+'}',
-    pilihan:H.mk(ans,[Math.floor(ns/ds)+1+'\\frac{'+(ns%ds)+'}{'+ds+'}', (m1+m2)+'\\frac{'+(a+c)+'}{'+(b+d)+'}', H.fr(n,den+1), (ns+1)+'/'+ds+''].map(function(x){return String(x);})),
+    pilihan:H.mk(ans,[H.fr(n,den+1),H.fr(ns+1,ds),H.fr(a+c,b+d),H.fr(ns,ds+1)]),
     benar:ans,
     bahas:'Ubah ke pecahan biasa: '+m1+' '+H.fr(a,b)+' = '+H.fr(m1*b+a,b)+' dan '+m2+' '+H.fr(c,d)+' = '+H.fr(m2*d+c,d)+'. Samakan penyebut: '+H.fr(n,den)+' = '+ans+'.'};
 });
 G('pecahanDariBilangan',function(){
-  var b=H.i(2,5), a=H.i(1,b-1), k=H.i(2,8);
+  var b=H.i(2,5), a=H.i(1,b-1), k=H.i(2,2*b);
   var N=k*a, x=k*b, ans=String(x);
   return {q:'Kalau '+H.fr(a,b)+' dari sebuah bilangan adalah '+N+', bilangan itu adalah…',
     pilihan:H.mk(ans,[String(N+b),String(N*a),String(N-Math.floor(N/b)),String(k)]),
@@ -120,15 +133,17 @@ G('persenNaikTurun',function(){
   var turun=p*p/100;
   return {q:'Harga naik '+p+'% lalu turun '+p+'%. Harga akhir dibanding harga awal…',
     pilihan:['Sama','Turun '+turun+'%','Naik '+turun+'%','Turun '+p+'%'],benar:'Turun '+turun+'%',
-    bahas:'Kalikan berurutan: '+(1+p/100)+' × '+(1-p/100)+' = '+H.dec(1-turun/100)+' → '+Math.round(100-turun)+'% dari harga awal, jadi turun '+turun+'%. Persen tidak bisa dijumlah langsung.'};
+    bahas:'Kalikan berurutan: '+H.dec(1+p/100)+' × '+H.dec(1-p/100)+' = '+H.dec(1-turun/100)+' → '+Math.round(100-turun)+'% dari harga awal, jadi turun '+turun+'%. Persen tidak bisa dijumlah langsung.'};
 });
 G('desimalKePecahan',function(){
   var list=[[1,8],[3,8],[5,8],[7,8],[1,5],[2,5],[3,5],[4,5],[1,4],[3,4],[1,20],[3,20],[7,20],[9,20]];
   var x=H.p(list), a=x[0], b=x[1];
-  var ans=H.fr(a,b), d=H.dec(a/b).replace('0,','0,');
+  var q=a/b, d=H.dec(q), ans=H.fr(a,b);
+  var den=1000, num=Math.round(q*1000);
+  if(Math.abs(q*100-Math.round(q*100))<1e-9){ den=100; num=Math.round(q*100); }
   return {q:'Bentuk pecahan paling sederhana dari '+d+' adalah…',
-    pilihan:H.mk(ans,[Math.round(a*100/b)+'/100',H.fr(a,b*10),H.fr(a+1,b),H.fr(a,b+2)]),benar:ans,
-    bahas:d+' = '+H.row(a*1000/b)+'/1000 (atau '+Math.round(a*10/b)+'/100). Dibagi faktor yang sama → '+ans+'.'};
+    pilihan:H.mk(ans,[num+'/'+den,H.fr(a,b*10),H.fr(a+1,b),H.fr(a,b+2)]),benar:ans,
+    bahas:d+' = '+num+'/'+den+' (belum disederhanakan). Bagi atas-bawah dengan FPB-nya → '+ans+'.'};
 });
 G('rasioTotal',function(){
   var a=H.i(2,5), b=H.i(3,7), k=H.i(4,12); if(a===b) b=b+1;
@@ -160,13 +175,14 @@ G('pangkatKoefisien',function(){
   var ans=Math.pow(k,n)+'x'+H.sup(n);
   return {q:'('+k+'x)'+H.sup(n)+' = …',
     pilihan:H.mk(ans,[(k*n)+'x'+H.sup(n),k+'x'+H.sup(n),Math.pow(k,n)+'x',Math.pow(k,n+1)+'x'+H.sup(n)]),benar:ans,
-    bahas:'Pangkat berlaku untuk angka dan huruf: '+k+(n===2?'²':'³')+' = '+Math.pow(k,n)+', x'+(n===2?'²':'³')+' = x'+H.sup(n)+'. Hasil: '+ans+'.'};
+    bahas:'Pangkat berlaku untuk angka dan huruf: '+k+H.sup(n)+' = '+Math.pow(k,n)+', x'+H.sup(n)+' = x'+H.sup(n)+'. Hasil: '+ans+'.'};
 });
 G('kpk',function(){
   var pr=H.p([[8,12],[6,8],[9,12],[4,10],[6,9],[10,15],[12,18],[15,20],[8,10],[14,21],[16,24]]);
   var a=pr[0], b=pr[1], ans=H.lcm(a,b);
-  return {q:'KPK dari '+a+' dan '+b+' adalah…',pilihan:H.mk(String(ans),[String(a*b),String(Math.round(ans/2)),String(ans+a),String(a+b)]),benar:String(ans),
-    bahas:'Faktorkan: '+a+' dan '+b+'. Ambil semua faktor prima dengan pangkat terbesar → KPK = '+ans+'.'};
+  var g=H.gcd(a,b), x=a/g, y=b/g;
+  return {q:'KPK dari '+a+' dan '+b+' adalah…',pilihan:H.mk(String(ans),[String(g),String(a*b),String(ans+a),String(a+b),String(Math.round(ans/2))]),benar:String(ans),
+    bahas:'Bagi bersama dulu: '+a+' = '+g+' × '+x+', '+b+' = '+g+' × '+y+'. KPK = '+g+' × '+x+' × '+y+' = '+ans+'. (FPB-nya '+g+'.)'};
 });
 G('kpkLonceng',function(){
   var pr=H.p([[15,20],[12,18],[10,15],[8,12],[6,8],[9,12]]);
@@ -178,8 +194,8 @@ G('kpkLonceng',function(){
 G('fpb',function(){
   var pr=H.p([[24,36],[18,27],[12,18],[20,30],[16,24],[36,48],[28,42],[24,40],[30,45],[16,20]]);
   var a=pr[0], b=pr[1], ans=H.gcd(a,b);
-  return {q:'FPB dari '+a+' dan '+b+' adalah…',pilihan:H.mk(String(ans),[String(H.lcm(a,b)),String(ans*2),String(Math.min(a,b)),String(ans/2>=1?ans/2:ans+1)]),benar:String(ans),
-    bahas:'Ambil faktor prima yang sama dengan pangkat terkecil dari '+a+' dan '+b+' → FPB = '+ans+'.'};
+  return {q:'FPB dari '+a+' dan '+b+' adalah…',pilihan:H.mk(String(ans),[String(H.lcm(a,b)),String(ans*2),String(Math.min(a,b)),String(ans%2===0?ans/2:ans+1)]),benar:String(ans),
+    bahas:'Cari bilangan pembagi bersama yang terbesar. '+a+' dan '+b+' sama-sama habis dibagi '+ans+' → FPB = '+ans+'.'};
 });
 G('akarSederhana',function(){
   var m=H.p([2,3,5,6,7,10,11,13]), k=H.i(2,6);
@@ -211,11 +227,10 @@ G('substitusiKuadrat',function(){
     bahas:'x² = ('+H.mn(v)+')² = '+v*v+' (negatif dikuadratkan jadi positif). Lalu '+a+' × '+v*v+' − '+c+' = '+ans+'.'};
 });
 G('substitusiDua',function(){
-  var a=H.i(2,5), b=-H.i(2,5);
-  var ans=a*a-a*b;
+  var a=H.i(2,5), b=-H.i(2,5);  var ans=a*a-a*b;
   return {q:'Jika a = '+a+' dan b = '+H.mn(b)+', nilai a² − ab = …',
     pilihan:H.mk(String(ans),[String(a*a+a*b),String(a*a-b),String(a-a*b),String(a*a)]),benar:String(ans),
-    bahas:'a² = '+a*a+'. ab = '+a+' × ('+H.mn(b)+') = '+a*b+'. Jadi '+a*a+' − ('+a*b+') = '+ans+'.'};
+    bahas:'a² = '+a*a+'. ab = '+a+' × ('+H.mn(b)+') = '+a*b+'. Jadi '+a*a+' − ('+H.mn(a*b)+') = '+ans+'.'};
 });
 G('distribusi',function(){
   var k=H.i(2,5), a=H.i(2,4), c=H.i(1,6), d=H.i(1,4);
@@ -249,7 +264,7 @@ G('persLinearC',function(){
 });
 G('nilaiXPlus',function(){
   var a=H.i(4,7), c=H.i(1,3), x=H.i(2,8), b=H.i(1,8), k=H.i(2,5), d=a*x+b-c*x;
-  return {q:'Jika '+a+'x + '+b+' = '+c+'x + '+d+', nilai x + '+k+' = …',pilihan:H.mk(String(x+k),[String(x),String(x+k+1),String(d-b+k)]),benar:String(x+k),
+  return {q:'Jika '+a+'x + '+b+' = '+c+'x + '+d+', nilai x + '+k+' = …',pilihan:H.mk(String(x+k),[String(x),String(x+k+1),String(Math.round((d-b)/(a-c))+k)]),benar:String(x+k),
     bahas:(a-c)+'x = '+(d-b)+' → x = '+x+'. Yang ditanya x + '+k+' = '+x+' + '+k+' = '+(x+k)+'. Jangan berhenti di x.'};
 });
 G('pertidaksamaanNeg',function(){
@@ -264,7 +279,8 @@ G('pertidaksamaanPos',function(){
 });
 G('terjemahKalimat',function(){
   var k=H.i(2,5), b=H.i(2,9), x=H.i(2,9), c=k*x-b;
-  return {q:k===2?'Dua kali suatu bilangan dikurangi '+b+' hasilnya '+c+'. Bilangan itu adalah…':H.p(['Tiga','Empat','Lima'])+' kali suatu bilangan dikurangi '+b+' hasilnya '+c+'. Bilangan itu adalah…',
+  var word={2:'Dua',3:'Tiga',4:'Empat',5:'Lima'}[k];
+  return {q:word+' kali suatu bilangan dikurangi '+b+' hasilnya '+c+'. Bilangan itu adalah…',
     pilihan:H.mk(String(x),[String(c+b),String(x+1),String(c-b>0?c-b:c),String(x*k)]),benar:String(x),
     bahas:'Terjemahkan: '+k+'x − '+b+' = '+c+' → '+k+'x = '+(c+b)+' → x = '+x+'.'};
 });
@@ -297,7 +313,7 @@ G('kuadratFaktor',function(){
   var b,c,roots;
   if(mode==='neg'){ b=r1+r2; c=r1*r2; roots=[-r1,-r2]; }
   else if(mode==='pos'){ b=-(r1+r2); c=r1*r2; roots=[r1,r2]; }
-  else { b=r2-r1; c=-r1*r2; roots=[-r1,r2]; }
+  else { b=r1-r2; c=-r1*r2; roots=[-r1,r2]; }
   var str=roots.slice().sort(function(a2,b2){return a2-b2;}).map(H.mn).join(' dan ');
   var flip=roots.map(function(v){return H.mn(-v);}).sort(function(a2,b2){return a2-b2;}).join(' dan ');
   return {q:'Akar-akar persamaan x² '+(b<0?'− '+Math.abs(b):'+ '+Math.abs(b))+'x '+(c<0?'− '+Math.abs(c):'+ '+Math.abs(c))+' = 0 adalah…',
@@ -357,9 +373,9 @@ G('fungsiKuadrat',function(){
     bahas:a+'('+x+'²) + '+b+'('+x+') = '+a+'×'+x*x+' + '+b*x+' = '+ans+'.'};
 });
 G('garisSumbuY',function(){
-  var m=H.i(2,5), c=H.i(-5,8);
+  var m=H.i(2,5), c=H.i(-5,8); if(c===0)c=1;
   return {q:'Garis y = '+m+'x '+(c<0?'− '+Math.abs(c):'+ '+c)+' memotong sumbu y di titik…',
-    pilihan:H.mk('(0, '+H.mn(c)+')',['('+H.mn(c)+', 0)','(0, '+m+')','('+m+', 0)']),benar:'(0, '+H.mn(c)+')',
+    pilihan:H.mk('(0, '+H.mn(c)+')',['('+H.mn(c)+', 0)','(0, '+m+')','('+m+', 0)',(c<0?'(0, '+(c-1)+')':'(0, '+(c+1)+')')]),benar:'(0, '+H.mn(c)+')',
     bahas:'Sumbu y artinya x = 0 → y = '+m+'(0) '+(c<0?'− '+Math.abs(c):'+ '+c)+' = '+H.mn(c)+'. Titiknya (0, '+H.mn(c)+').'};
 });
 G('tiketAnakDewasa',function(){
@@ -397,9 +413,9 @@ G('pythagoras',function(){
 });
 G('bangunDatar',function(){
   var t=H.p(['segitiga','trapesium','jajargenjang','persegi']), a=H.i(6,18), h=H.i(4,12);
-  if(t==='segitiga'){ var ans=H.dec(a*h/2); return {q:'Luas segitiga dengan alas '+a+' cm dan tinggi '+h+' cm adalah…',pilihan:H.mk(ans+' cm²',[a*h+' cm²',(a+h)+' cm²',(a*h/2+h)+' cm²',(a*h/2+3)+' cm²']),benar:ans+' cm²',bahas:'Luas = ½ × alas × tinggi = ½ × '+a+' × '+h+' = '+ans+' cm².'}; }
-  if(t==='trapesium'){ var b2=a+H.i(2,8); var L=(a+b2)*h/2; return {q:'Luas trapesium dengan sisi sejajar '+a+' cm dan '+b2+' cm, tinggi '+h+' cm adalah…',pilihan:H.mk(L+' cm²',[(a+b2)*h+' cm²',(a+b2+h)+' cm²',(a*b2)+' cm²',(L+h)+' cm²']),benar:L+' cm²',bahas:'Luas = ½ × ('+a+' + '+b2+') × '+h+' = ½ × '+(a+b2)+' × '+h+' = '+L+' cm².'}; }
-  if(t==='jajargenjang'){ var L2=a*h; return {q:'Jajar genjang dengan alas '+a+' cm dan tinggi '+h+' cm. Luasnya…',pilihan:H.mk(L2+' cm²',[(L2/2)+' cm²',((a+h)*2)+' cm²',(L2+h)+' cm²']),benar:L2+' cm²',bahas:'Luas jajar genjang = alas × tinggi = '+a+' × '+h+' = '+L2+' cm² (tidak dibagi 2).'}; }
+  if(t==='segitiga'){ var ans=H.dec(a*h/2); return {q:'Luas segitiga dengan alas '+a+' cm dan tinggi '+h+' cm adalah…',pilihan:H.mk(ans+' cm²',[a*h+' cm²',(a+h)+' cm²',H.dec(a*h/2+h)+' cm²',H.dec(a*h/2+3)+' cm²']),benar:ans+' cm²',bahas:'Luas = ½ × alas × tinggi = ½ × '+a+' × '+h+' = '+ans+' cm².'}; }
+  if(t==='trapesium'){ var b2=a+H.i(2,8); var L=(a+b2)*h/2; return {q:'Luas trapesium dengan sisi sejajar '+a+' cm dan '+b2+' cm, tinggi '+h+' cm adalah…',pilihan:H.mk(H.dec(L)+' cm²',[(a+b2)*h+' cm²',(a+b2+h)+' cm²',(a*b2)+' cm²',H.dec(L+h)+' cm²']),benar:H.dec(L)+' cm²',bahas:'Luas = ½ × ('+a+' + '+b2+') × '+h+' = ½ × '+(a+b2)+' × '+h+' = '+H.dec(L)+' cm².'}; }
+  if(t==='jajargenjang'){ var L2=a*h; return {q:'Jajar genjang dengan alas '+a+' cm dan tinggi '+h+' cm. Luasnya…',pilihan:H.mk(L2+' cm²',[H.dec(L2/2)+' cm²',((a+h)*2)+' cm²',(L2+h)+' cm²']),benar:L2+' cm²',bahas:'Luas jajar genjang = alas × tinggi = '+a+' × '+h+' = '+L2+' cm² (tidak dibagi 2).'}; }
   var p=a, l=h, K=2*(p+l);
   return {q:'Persegi panjang kelilingnya '+K+' cm dan panjangnya '+p+' cm. Luasnya…',pilihan:H.mk((p*l)+' cm²',[(K+p)+' cm²',(p*(l-1))+' cm²',(2*p+l)+' cm²']),benar:(p*l)+' cm²',bahas:'K = 2(p + l) → '+K+' = 2('+p+' + l) → l = '+l+'. Luas = '+p+' × '+l+' = '+(p*l)+' cm².'};
 });
@@ -414,7 +430,7 @@ G('sudutGarisLurus',function(){
 G('sebangun',function(){
   var a=H.i(3,8), k=H.p([1.5,2,2.5,3]), b=a*k, c=H.i(5,15), d=c*k;
   if(Math.round(b)!==b||Math.round(d)!==d) return GEN['sebangun']();
-  return {q:'Dua segitiga sebangun. Sisi A '+a+' cm bersesuaian dengan sisi B '+b+' cm. Kalau ada sisi A lain '+c+' cm, sisi B yang bersesuaian adalah…',pilihan:H.mk(d+' cm',[(c+a)+' cm',(d+c)+' cm',(c-a)+' cm']),benar:d+' cm',bahas:'Perbandingan A : B = '+a+' : '+b+' = 1 : '+k+'. Jadi '+c+' : x = 1 : '+k+' → x = '+c+' × '+k+' = '+d+' cm.'};
+  return {q:'Dua segitiga sebangun. Sisi A '+a+' cm bersesuaian dengan sisi B '+b+' cm. Kalau ada sisi A lain '+c+' cm, sisi B yang bersesuaian adalah…',pilihan:H.mk(d+' cm',[(c+b)+' cm',(d+c)+' cm',(c+a)+' cm']),benar:d+' cm',bahas:'Perbandingan A : B = '+a+' : '+b+' = 1 : '+H.dec(k)+'. Jadi '+c+' : x = 1 : '+H.dec(k)+' → x = '+c+' × '+H.dec(k)+' = '+d+' cm.'};
 });
 G('segitigaSikuSamaKaki',function(){
   var s=H.i(3,10);
@@ -435,7 +451,7 @@ G('juring',function(){
   var s=H.p([45,90,120,180]), r=H.p([7,14]);
   var L=s/360*22/7*r*r;
   var pen=22/7*r*r;
-  return {q:'Luas juring sudut '+s+'° pada lingkaran jari-jari '+r+' cm (π = 22/7) adalah…',pilihan:H.mk(Math.round(L)+' cm²',[pen+' cm²',(Math.round(L*2))+' cm²',(Math.round(L/2))+' cm²']),benar:Math.round(L)+' cm²',bahas:s+'/360 = '+(s/360)+'. Luas lingkaran = 22/7 × '+r+'² = '+pen+'. Juring = '+(s/360)+' × '+pen+' = '+Math.round(L)+' cm².'};
+  return {q:'Luas juring sudut '+s+'° pada lingkaran jari-jari '+r+' cm (π = 22/7) kira-kira…',pilihan:H.mk(Math.round(L)+' cm²',[pen+' cm²',(Math.round(L*2))+' cm²',(Math.round(L/2))+' cm²']),benar:Math.round(L)+' cm²',bahas:s+'/360 = '+H.dec(s/360)+'. Luas lingkaran = 22/7 × '+r+'² = '+pen+'. Juring = '+H.dec(s/360)+' × '+pen+' ≈ '+Math.round(L)+' cm².'};
 });
 G('kubus',function(){
   var s=H.i(3,12);
@@ -473,10 +489,10 @@ G('titikTengah',function(){
 
 /* ---------- STATISTIKA & PELUANG ---------- */
 G('meanData',function(){
-  var n=5, m=H.i(5,15), v=[]; var s=0;
+  var n=5, m=H.i(12,20), v=[]; var s=0;
   for(var i=0;i<n-1;i++){ var x=m+H.i(-3,3); v.push(x); s+=x; }
   v.push(m*n-s);
-  var arr=H.p([0,0,0,1])?v:v;
+  var arr=v;
   var ans=String(m);
   return {q:'Mean dari data '+arr.join(', ')+' adalah…',pilihan:H.mk(ans,[String(m*n),String(m+1),String(arr.reduce(function(a,b){return a+b;},0))]),benar:ans,
     bahas:'Jumlah = '+arr.reduce(function(a,b){return a+b;},0)+', banyak data = 5 → mean = '+(m*5)+' ÷ 5 = '+m+'.'};
@@ -487,7 +503,7 @@ G('medianData',function(){
   while(v.length<n){ var x=H.i(3,20); if(v.indexOf(x)<0) v.push(x); }
   v.sort(function(a,b){return a-b;});
   var ans= odd?String(v[2]):String((v[1]+v[2])/2).replace('.',',');
-  return {q:'Median dari data '+v.slice().sort(function(){return Math.random()-0.5;}).join(', ')+' adalah…',pilihan:H.mk(ans,[odd?String(v[1]):String(v[1]),odd?String(v[3]):String(v[2]),String(v[v.length-1])]),benar:ans,
+  return {q:'Median dari data '+v.slice().sort(function(){return Math.random()-0.5;}).join(', ')+' adalah…',pilihan:H.mk(ans,[odd?String(v[1]):String(v[1]),odd?String(v[3]):String(v[3]),String(v[v.length-1])]),benar:ans,
     bahas:'Urutkan: '+v.join(', ')+'. '+(odd?'Ganjil → ambil tengah: '+ans:'Genap → rata-rata dua tengah: ('+v[1]+' + '+v[2]+') ÷ 2 = '+ans)+'.'};
 });
 G('dataTambahan',function(){

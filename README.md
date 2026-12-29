@@ -15,7 +15,7 @@
 - **Ilustrasi materi** SVG sederhana di pelajaran yang butuh visualisasi
 - **Mode terang & gelap** (ikuti sistem, bisa diganti dari tombol di sidebar)
 - **Jalan pakai keyboard:** `1`–`4` memilih jawaban, `Enter` lanjut
-- **Streak harian** dengan indikator api
+- **Streak harian** dengan indikator api (dihitung saat menjawab pertama, bukan saat membuka pelajaran)
 - ***Tanpa akun dan tanpa pelacakan:*** progres tersimpan di browser
 
 ## Memulai
@@ -57,7 +57,7 @@ Membutuhkan Python 3. Node.js diperlukan untuk menjalankan uji.
 python3 scripts/build.py
 ```
 
-Setiap build menguji soal tetap dan 2.000 variasi per generator: kunci jawaban harus ada di pilihan, pilihan tidak boleh kembar, dan teks tidak boleh rusak.
+Setiap build menguji soal tetap dan 2.000 variasi per generator: pilihan harus 4, kunci jawaban ada di pilihan, pilihan tidak kembar, teks tidak rusak, dan format angka (desimal pakai koma, Rupiah pakai pemisah ribuan) dicek.
 
 Edit file di `src/`, bukan `index.html`.
 
@@ -73,7 +73,7 @@ Format materi, cara menambah generator, dan jadwal pengulangan dijelaskan di [ca
 ## Keterbatasan
 
 - Progres tidak tersinkron antarperangkat dan hilang jika data browser dihapus.
-- Uji otomatis belum memeriksa kebenaran hitungan; kunci jawaban tetap perlu ditinjau manual.
+- Uji otomatis memeriksa struktur dan format, bukan kebenaran hitungan; tinjau manual kalau mengubah generator.
 - Soal konsep berteks tetap; hanya urutan pilihannya yang diacak.
 
 Proyek belajar pribadi.

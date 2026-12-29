@@ -34,11 +34,11 @@ G('barisanGeom',function(){
 G('jumlahArit',function(){
   var a=H.i(1,8), b=H.i(2,6), n=H.p([5,6,8,10]), ans=Math.round(n*(2*a+(n-1)*b)/2);
   return {q:'Jumlah '+n+' suku pertama barisan '+a+', '+(a+b)+', '+(a+2*b)+', … adalah…',pilihan:H.mk(String(ans),[String(a+(n-1)*b),String(ans*2),String(ans+b)]),benar:String(ans),
-    bahas:'Sn = n/2 × (2a + (n−1)b) = '+n+'/2 × ('+(2*a)+' + '+(n-1)+'×'+b+') = '+(n/2)+' × '+(2*a+(n-1)*b)+' = '+ans+'.'};
+    bahas:'Sn = n/2 × (2a + (n−1)b) = '+n+'/2 × ('+(2*a)+' + '+(n-1)+'×'+b+') = '+H.dec(n/2)+' × '+(2*a+(n-1)*b)+' = '+ans+'.'};
 });
 G('jumlahGeom',function(){
   var a=H.p([2,3]), r=H.p([2,3]), n=H.i(4,6), ans=a*(Math.pow(r,n)-1)/(r-1);
-  return {q:'Jumlah '+n+' suku pertama barisan '+a+', '+(a*r)+', '+(a*r*r)+', … adalah…',pilihan:H.mk(String(ans),[String(a*Math.pow(r,n)),String(ans/(r-1)),String(a*r*(n-1))]),benar:String(ans),
+  return {q:'Jumlah '+n+' suku pertama barisan '+a+', '+(a*r)+', '+(a*r*r)+', … adalah…',pilihan:H.mk(String(ans),[String(a*Math.pow(r,n)),H.dec(ans/(r-1)),String(a*r*(n-1))]),benar:String(ans),
     bahas:'Sn = a(rⁿ − 1)/(r − 1) = '+a+'('+r+H.sup(n)+' − 1)/'+(r-1)+' = '+ans+'.'};
 });
 H.data7=function(){ var v=[]; while(v.length<7){ var x=H.i(2,40); if(v.indexOf(x)<0) v.push(x); } return v.sort(function(p,q){return p-q;}); };
