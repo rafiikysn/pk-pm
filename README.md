@@ -7,6 +7,8 @@ PK · PM helps students learn mathematics from the fundamentals by practicing so
 ![Output](https://img.shields.io/badge/output-single%20HTML-lightgrey)
 ![Offline](https://img.shields.io/badge/offline-ready-blue)
 
+**Live demo:** https://rafiikysn.github.io/PK-PM/
+
 ## Table of Contents
 
 - [Overview](#overview)
