@@ -3,18 +3,46 @@ var PROSEDUR = window.PROSEDUR || (window.PROSEDUR = {});
 
 PROSEDUR['pk-bil-1']={nama:'Operasi pecahan',kapan:'Kalau ada pecahan dengan penyebut beda, atau pecahan dikali / dibagi.',
  langkah:['Tentukan operasinya: tambah, kurang, kali, atau bagi','Tambah/kurang: samakan penyebut dulu (cari KPK)','Kali: pembilang × pembilang, penyebut × penyebut','Bagi: balik pecahan kedua, lalu kalikan','Sederhanakan hasil dengan membagi FPB-nya'],
+ contoh:[
+  'Tanda operasinya yang menentukan: 1/2 + 1/3 → tambah; 3/4 × 2/5 → kali.',
+  'KPK dari 2 dan 3 = 6.|1/2 + 1/3 = 3/6 + 2/6 = 5/6',
+  'Kali lurus: 2/3 × 3/4 = (2 × 3) / (3 × 4) = 6/12 = 1/2.',
+  'Bagi = kali kebalikan: 1/2 ÷ 3/4 = 1/2 × 4/3 = 4/6 = 2/3.',
+  '12/18: FPB(12, 18) = 6 → 12 ÷ 6 = 2, 18 ÷ 6 = 3 → 2/3.'
+ ],
  jebakan:'Menjumlah pembilang dan penyebut langsung (1/2 + 1/3 dijawab 2/5). Itu salah.'};
 
 PROSEDUR['pk-bil-2']={nama:'Persen, desimal, perbandingan',kapan:'Kalau ketemu persen, diskon, kenaikan, atau perbandingan a : b.',
  langkah:['Ubah persen jadi pengali: naik p% → × (1 + p/100), turun p% → × (1 − p/100)','Kata "dari" artinya kali','Bertingkat (diskon lalu diskon): kalikan berurutan, jangan dijumlah','Perbandingan: cari 1 bagian dulu → total ÷ jumlah bagian','Kalau berbalik nilai (pekerja–hari): a₁ × b₁ = a₂ × b₂'],
+ contoh:[
+  'Naik 10% → × 1,1. Turun 10% → × 0,9. Dua-duanya bukan × 1,1 + 0,9.',
+  '"20% dari 150" → 0,2 × 150 = 30 (bukan 20 + 150).',
+  'Diskon 20% lalu 10%: 1 × 0,8 × 0,9 = 0,72 → total turun 28%, bukan 30%.',
+  'Uang Rp60.000 dibagi A : B = 2 : 3 → 5 bagian. 1 bagian = 60.000 ÷ 5 = 12.000 → A = 24.000, B = 36.000.',
+  '6 pekerja × 12 hari = 72 → 8 pekerja: 72 ÷ 8 = 9 hari.'
+ ],
  jebakan:'Diskon 20% lalu 10% dianggap 30%. Yang benar 1 − 0,8 × 0,9 = 28%.'};
 
 PROSEDUR['pk-bil-3']={nama:'Pangkat, akar, KPK/FPB, pola',kapan:'Kalau ada pangkat, akar, "bersama-sama lagi", "dibagi rata", atau deret bilangan.',
  langkah:['Pangkat: basis sama dikali → pangkat dijumlah; dibagi → dikurang','Akar: tulis n = k² × m, hasilnya k√m','KPK/FPB: faktorkan prima dulu','KPK = semua faktor, pangkat terbesar · FPB = faktor sama, pangkat terkecil','Pola: lihat selisih tingkat 1, lalu selisih tingkat 2'],
+ contoh:[
+  '2³ × 2² = 2^(3+2) = 2⁵. 2⁵ ÷ 2³ = 2^(5−3) = 2².',
+  '√12 = √(4 × 3) = 2√3.',
+  '12 = 2² × 3 · 18 = 2 × 3².',
+  'KPK(12, 18) = 2² × 3² = 36 · FPB(12, 18) = 2 × 3 = 6.',
+  '3, 7, 11, 15, … selisih 4 tetap → Un = 3 + (n−1)·4. Kalau selisih berubah, cari selisih tingkat ke-2.'
+ ],
  jebakan:'Mengali pangkat saat basis sama dikali (3² × 3³ dijawab 3⁶). Seharusnya 3⁵.'};
 
 PROSEDUR['pk-bil-4']={nama:'Sisa pembagian (modulo)',kapan:'Kalau ditanya sisa pembagian, "n hari lagi hari apa", atau angka terakhir sebuah pangkat.',
  langkah:['Cari kelipatan pembagi yang terbesar tapi masih ≤ bilangan','Sisa = bilangan − kelipatan itu','Soal hari/jadwal: bagi jumlah hari dengan 7, ambil sisanya, tambahkan ke hari awal','Sisa pangkat: tulis siklusnya (mis. 2ⁿ mod 5 → 2, 4, 3, 1)','Ambil posisi = n mod panjang siklus (0 berarti suku terakhir siklus)'],
+ contoh:[
+  '100 ÷ 7 = 14 sisa 2 → kelipatan terbesarnya 7 × 14 = 98.',
+  'Sisa 100 dibagi 7 = 100 − 98 = 2.',
+  'Senin + 100 hari: 100 mod 7 = 2 → Rabu.',
+  '2ⁿ dibagi 5 bersiklus 4: 2, 4, 3, 1 lalu berulang.',
+  'Sisa 2¹⁰ dibagi 5: 10 mod 4 = 2 → siklus ke-2 = 4.'
+ ],
  jebakan:'Membagi lalu mengambil angka desimalnya. Yang dipakai adalah sisa bulatnya.'};
 
 PROSEDUR['pk-alj-1']={nama:'Menyederhanakan bentuk aljabar',kapan:'Kalau ada kurung, suku sejenis, atau diminta nilai suatu bentuk untuk x tertentu.',

@@ -4,6 +4,12 @@ H.i=function(a,b){return a+Math.floor(Math.random()*(b-a+1));};
 H.p=function(a){return a[Math.floor(Math.random()*a.length)];};
 H.gcd=function(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;};
 H.fr=function(a,b){if(b<0){a=-a;b=-b;}var sg=a<0?'−':'';a=Math.abs(a);var g=H.gcd(a,b);a/=g;b/=g;return sg+(b===1?String(a):'\\frac{'+a+'}{'+b+'}');};
+H.frx=function(a,b){
+  if(b<0){a=-a;b=-b;}
+  var sg=a<0?'−':''; a=Math.abs(a);
+  return sg+(b===1?String(a):String.fromCharCode(92)+'frac{'+a+'}{'+b+'}');
+};
+H.frStep=function(a,b){var raw=H.frx(a,b),sim=H.fr(a,b);return raw===sim?raw:raw+' = '+sim;};
 H.row=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
 H.rp=function(n){return 'Rp'+H.row(Math.round(n));};
 H.sup=function(n){var m={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(n).split('').map(function(c){return m[c]||c;}).join('');};
@@ -55,7 +61,7 @@ G('pecahanTambah',function(){
   return {q:'Hitung '+H.fr(a,b)+' + '+H.fr(c,d),
     pilihan:H.mk(ans,[H.fr(a+c,b+d),H.fr(Math.abs(a*d-c*b),den),H.fr(a*c,den),H.fr(n+1,den),H.fr(n,den+1)]),
     benar:ans,
-    bahas:'Samakan penyebut jadi '+den+': '+H.fr(a,b)+' = '+H.fr(a*d,den)+' dan '+H.fr(c,d)+' = '+H.fr(c*b,den)+'. Jumlahnya '+H.fr(n,den)+' = '+ans+'. Jawaban '+H.fr(a+c,b+d)+' itu jebakan: atas dan bawah dijumlah langsung.'};
+    bahas:'Samakan penyebut jadi '+den+': '+H.fr(a,b)+' = '+H.frx(a*d,den)+' dan '+H.fr(c,d)+' = '+H.frx(c*b,den)+'. Jumlahnya '+H.frStep(n,den)+'. Jawaban '+H.fr(a+c,b+d)+' itu jebakan: atas dan bawah dijumlah langsung.'};
 });
 G('pecahanKurang',function(){
   var b=H.i(2,6), d=H.i(2,5); if(d===b) d=d+1;
@@ -65,7 +71,7 @@ G('pecahanKurang',function(){
   return {q:'Hitung '+H.fr(a,b)+' − '+H.fr(c,d),
     pilihan:H.mk(ans,[H.fr(Math.abs(a-c),Math.abs(b-d)),H.fr(a+c,den),H.fr(n+1,den),H.fr(n,den+1)]),
     benar:ans,
-    bahas:'Samakan penyebut jadi '+den+': '+H.fr(a,b)+' = '+H.fr(a*d,den)+' dan '+H.fr(c,d)+' = '+H.fr(c*b,den)+'. '+H.fr(a*d,den)+' − '+H.fr(c*b,den)+' = '+H.fr(n,den)+' = '+ans+'.'};
+    bahas:'Samakan penyebut jadi '+den+': '+H.fr(a,b)+' = '+H.frx(a*d,den)+' dan '+H.fr(c,d)+' = '+H.frx(c*b,den)+'. '+H.frx(a*d,den)+' − '+H.frx(c*b,den)+' = '+H.frStep(n,den)+'.'};
 });
 function bacaFrac(s){ s=String(s).trim(); if(s.indexOf('frac')<0) return null; var m=s.match(/frac\{\s*(-?\d+)\s*\}\{\s*(\d+)\s*\}/); if(!m) return null; return [parseInt(m[1],10),parseInt(m[2],10)]; }
 function pec(x){ var g=H.gcd(x[0],x[1]); var a=x[0]/g, b=x[1]/g; return b===1?a:a+'/'+b; }

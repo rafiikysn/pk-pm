@@ -77,6 +77,10 @@ Ilustrasi tidak menambah langkah, jadi indeks `langkah` dan `GENMAP` tetap aman.
 
 Tema disimpan di `localStorage` kunci `snbt-tema` (`light` / `dark`), dipasang ke `<html data-theme>`. Kalau belum ada, ikut `prefers-color-scheme`. Semua warna lewat CSS variable di `src/app.html`; warna teks di atas tombol/lencana solid pakai `--solid-ink` dan warna hover tombol utama pakai `--accent-hover` (jangan override warna `.btn` lewat selector tema, karena akan mengalahkan `.btn.ghost`).
 
+## Riwayat drill
+
+Setiap sesi drill disimpan di `S.drillHist` (maksimal 100 sesi terbaru) begitu minimal satu soal terjawab. Satu entri berisi `id`, `waktu`, `target`, `judul`, `sub`, `n`, `dijawab`, `benar`, `salah`, `selesai`, dan `items` (salinan `qid`, soal, pilihan, indeks jawaban, indeks benar, dan `ok`). Sesi yang ditinggal tetap tersimpan; sesi tanpa jawaban tidak dicatat. Detail riwayat menampilkan filter Semua/Salah/Benar. Reset progres menghapus semuanya lewat `localStorage.removeItem(KEY)`.
+
 ## Penyimpanan
 
-Seluruh state disimpan sebagai JSON di `localStorage` dengan kunci `snbt700-v1`: `lessons`, `log`, `uji`, `skills`, `pros`, dan `streak`. Tidak ada backend, akun, atau pelacakan.
+Seluruh state disimpan sebagai JSON di `localStorage` dengan kunci `snbt700-v1`: `lessons`, `log`, `uji`, `skills`, `pros`, `drillHist`, dan `streak`. Tidak ada backend, akun, atau pelacakan.

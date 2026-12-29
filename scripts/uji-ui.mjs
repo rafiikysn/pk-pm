@@ -221,6 +221,34 @@ for (let i = 0; i < 12; i++) {
   await p.eval(`prPick(PR.order.length)`); await sleep(80);
 }
 ok('prosedur selesai: streak + fokus sukses', await p.eval(`PR.ok && S.streak.hari===1 && document.activeElement.classList.contains('sukses')`), await p.eval(`JSON.stringify({ok:PR.ok,streak:S.streak,active:document.activeElement.className})`));
+ok('prosedur: contoh tertutup default', await p.eval(`PR.ok && document.querySelectorAll('.pcontoh').length===0`));
+await p.eval(`document.querySelector('#pstep-0').click()`); await sleep(120);
+ok('prosedur: ketuk langkah buka contoh', await p.eval(`document.querySelectorAll('.pcontoh').length===1 && document.querySelector('#pstep-0 .ptog').innerText==='−'`));
+await p.eval(`document.querySelector('#pstep-0').click()`); await sleep(120);
+ok('prosedur: ketuk lagi tutup contoh', await p.eval(`document.querySelectorAll('.pcontoh').length===0`));
+
+// Beranda: panduan jadi langkah pertama, selesai pindah ke header; tab PM
+await fresh('#/');
+ok('beranda: cara belajar jadi langkah pertama', await p.eval(`!!document.querySelector('.introlink') && document.querySelector('.js-guide-link').hidden===true`));
+await p.eval(`S.lessons['cara-belajar']={selesai:true,skor:100}; save(); refresh(); viewHome();`); await sleep(120);
+ok('beranda: cara belajar selesai pindah ke header', await p.eval(`!document.querySelector('.introlink') && document.querySelector('.js-guide-link').hidden===false`));
+await p.eval(`document.querySelectorAll('.segbtn')[1].click()`); await sleep(180);
+ok('beranda: tab PM ganti modul + aksen', await p.eval(`document.documentElement.dataset.grup==='PM' && !!document.querySelector('.segbtn.pm.on') && document.body.innerText.includes('Data')`));
+
+// Riwayat drill: tercatat setelah 1 jawaban, detail, filter, kembali
+await fresh('#/drill');
+await p.eval(`startDrill('les:pk-bil-1',10); var it=D.qs[0]; drillPick(it.benar===0?1:0);`); await sleep(160);
+ok('drill: sesi tercatat setelah 1 jawaban', await p.eval(`S.drillHist.length===1 && S.drillHist[0].dijawab===1 && S.drillHist[0].salah===1 && S.drillHist[0].items.length===1`), await p.eval(`JSON.stringify(S.drillHist[0]||null)`));
+await p.eval(`location.hash='#/'`); await sleep(200);
+await p.eval(`location.hash='#/drill'`); await sleep(200);
+await p.eval(`document.querySelectorAll('.dtab')[1].click()`); await sleep(150);
+ok('riwayat drill: daftar menampilkan sesi', await p.eval(`!!document.querySelector('.hrow') && document.querySelector('.hgroup').innerText==='Hari ini' && document.querySelector('.hbenar').innerText.includes('0 benar')`));
+await p.eval(`document.querySelector('.hrow').click()`); await sleep(150);
+ok('riwayat drill: detail + filter + kembali', await p.eval(`!!document.querySelector('.backlink') && document.querySelectorAll('.hchip').length===3 && document.querySelectorAll('.hitem').length===1`));
+await p.eval(`document.querySelectorAll('.hchip')[2].click()`); await sleep(120);
+ok('riwayat drill: filter Benar kosong', await p.eval(`!document.querySelector('.hitem') && document.querySelectorAll('.hchip')[2].classList.contains('on')`));
+await p.eval(`document.querySelector('.backlink').click()`); await sleep(120);
+ok('riwayat drill: tombol kembali ke daftar', await p.eval(`!document.querySelector('.backlink') && !!document.querySelector('.hrow')`));
 
 // Navigasi, tema, rute
 await fresh('#/log');
